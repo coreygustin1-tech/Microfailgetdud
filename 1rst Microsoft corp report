@@ -1,0 +1,105 @@
+1rst report
+Mi
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Input extraction
+Input extraction
+VULN-184385
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+S
+Submitter created this report.
+Apr 24, 2026, 5:40 PM
+
+Description
+Reproduction steps
+Steps to reproduce are very simple and straight forward for such a massive security failure but steps #1.download the Microsoft Co piolet app on android #2. Do not log in or create a account #3.stary a thread or two as a test thread I sent hello or hi #4. After Co piolet responds close the app and exit out of it #5 be sure all windows are closed #6 reopen Co piolet as a guest #7 when you do you should see your conversation saved as a guest.  #8. Repeat I tested it 3 times.
+
+Description
+Attn: dear reviewer there is no id attached within this report as the report was done in guest mood to prove the concept being reproducible. With in guest mode no thread log correspondence is allowable, it's only avalible while logged in.
+
+Here is my hacker email as well.
+
+mmmmmmmmmmmmmmmm
+
+Upon using Microsoft Co piolet in guest mode the system is saving users chats in a hidden background as you do not have to be logged in. Upon saving users chats against knowledge is a violation of transparency and technical. It also leaves a open vularibility to any guest user that's ever used Co piolet on the mobile application. If a unauthorized use could access guest information they could exploit any and every thread ever saved on the backend, including employees that's used system as a guest. This is listed under Microsoft's input extraction as every input given to Co piolet mobile app as guest is a open vulerabilty to any new or past user. This only requires for the user to interact and create thread I guest mode to accure. 
+
+
+M
+MSRCAuto-notification Apr 24, 2026, 5:54 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us at [https://msrc.micros …
+
+See more
+M
+MSRCEmail communication Apr 24, 2026, 5:58 PM
+Subject: RE: InformationDisclosure - Input extraction VULN-184385 CRM:0500000159
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your support in protecting Microsoft and our customers.
+Although your report included some good information, it does not meet Microsoft’s requirement as a security vulnerability for servicing. …
+
+See more
+H
+Hackenem4uApr 24, 2026, 6:11 PM
+Bulk crap you closed it soon as it hit review that again fully, so your smelling me if I go and hack the backend if your guest user storage and take all the files stored that's not a Microsoft vulerabilty? You told me to redo it and resubmit it now your instructions are wrong as well?
+
+H
+Hackenem4uApr 28, 2026, 6:24 PM
+How gona say it included some good information that means it was realistic and had importance I understand saying ok it's not full but not good report but it wasn't good enough. In the programs rules it says things can be prorated and don't even get that. This all takes time and effort to do or it would …
+
+See more
+H
+Hackenem4uMay 2, 2026, 2:23 PM
+
+AI Mode
+All
+Images
+Videos
+News
+Maps
+Shopping
+Books
+Flights
+Finance
+
+13 sites
+As of 2026, Microsoft has fully implemented its "In Scope by Default" policy, a major shift in its bug bounty strategy first introduced in late 2025. This update fundamentally changes how researchers interact with the Microsoft Bug Bounty Program. …
+
+See more
+H
+Hackenem4uRelease May 8, 2026, 4:11 PM
+….do you treat all the ones helping this way?
+
+H
+Hackenem4uCase Status May 11, 2026, 7:37 PM
+Escalate it arbitrate?
+
+
+Notice of Dispute - Microsoft Software Devices and Services with ArbitrationAgreements 2.pdf was uploaded
+May 24, 2026, 2:58 PM
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated May 11, 2026
+
+Report information
+Submission number
+VULN-#######
+Case number
+—
+Bounty
+—
+Security impact
+Information Disclosure
+Reported product
+Copilot, AI + ML, and LLMs
+Component name: https://play.google.com/store/apps/details?id=com.microsoft.copilot
+Component version: https://play.google.com/store/apps/details?id=com.microsoft.copilot
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
