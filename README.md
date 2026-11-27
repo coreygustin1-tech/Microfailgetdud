@@ -1,2 +1,2 @@
 # Microfailgetdud
-A safe place to keep proper record of credit for 83 submissions to M.S.R.C march 2026-current
+A safe place to keep proper record of credit for 83 submissions to M.S.R.C march 2026-current. Since that chronological time frame I've submitted 350 submissions to 16 major bug programs and platforms. over that time it's been swept away and or ignores aka ghosted. I've been patient, mostly respectful, and continued to submit. but these companies have placed priority over profit and the users, public, and any else have a right to protect their assets and time. 
