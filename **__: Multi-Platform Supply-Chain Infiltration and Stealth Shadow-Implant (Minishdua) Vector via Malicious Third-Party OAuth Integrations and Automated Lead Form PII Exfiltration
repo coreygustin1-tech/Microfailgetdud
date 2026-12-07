@@ -1,0 +1,193 @@
+(shadowfixed no credit) (out scope?)
+Microsoft
+
+Account manager for Corey Gustin
+Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Title**__: Multi-Platform Supply-Chain Infiltration and Stealth Shadow-Implant (Minishdua) Vector via Malicious Third-Party OAuth Integrations and Automated Lead Form PII Exfiltration
+Title**__: Multi-Platform Supply-Chain Infiltration and Stealth Shadow-Implant (Minishdua) Vector via Malicious Third-Party OAuth Integrations and Automated Lead Form PII Exfiltration
+VULN-199892
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+
+Screenshot_20260706_003649_Chrome.jpg was uploade
+Jul 6, 2026, 2:56 AM
+S
+Submitter created this report.
+Jul 6, 2026, 3:15 AM
+
+Description
+Reproduction steps
+Reproducible Steps:
+[Step 1: Identify a vulnerable or maliciously registered OAuth application handler on a third-party domain such as 'base44.com' or a misconfigured 'b2clogin.com' endpoint.
+[Step 2: Draft a malicious request leveraging agentic capabilities (e.g., via integrated LLMs like Mistral or Copilot) to dynamically request high-privilege repository write scopes without explicit user auditing.
+[Step 3: Trigger the propagation phase where the worm payload ('Minishdua') uses the hijacked OAuth credentials to automatically inject malicious changes into target repositories (e.g., GitHub repositories using TanStack framework templates).
+[Step 4_: Deploy a secondary stealth payload (e.g., Nyx obfuscation) that masks the injected code within deep directory structures or configuration brackets.
+[Step 5: Observe client-side impact where compromised web forms (e.g., on Meta/Facebook) automatically exfiltrate PII or session identifiers to the compromised OAuth backend.
+Proof Of Concept (PoC)__:
+redacted active worm exploit
+
+Description
+Thanks for the time and consideration of my report, please fully and accurately view all included below. Thank you.
+
+Date: 7/5/2026
+
+Title: Multi-Platform Supply-Chain Infiltration and Stealth Shadow-Implant (Minishdua) Vector via Malicious Third-Party OAuth Integrations and Automated Lead Form PII Exfiltration
+
+Target/Site Tested: https://github.com, https://graph.facebook.com, https://base44.com, https://b2clogin.com
+
+Severity Level & Scoring: Critical - 9.3 (CVSS v3.1)
+
+User Interaction Needed: No
+
+Threat Concern: This vulnerability represents a catastrophic supply-chain risk targeting key industrial ecosystems (Microsoft, Meta, Anthropic, GitHub, lucide react, js.node,hugging face, apache 2.o,, and Lovable). The compounding of automated AI-driven agentic capabilities with permissive OAuth flows allows malware (the 'Minishdua' worm) to rapidly self-propagate across code repositories, leading to extensive backend breaches, code injection, and widespread unauthorized exfiltration of developer credentials and PII. *Exhibits symptoms  
+
+Expected Results: Under secure conditions, OAuth integrations (such as those for Microsoft MSRC, Meta, GitHub, and third-party development tools like Nx, Js, Base64 or TanStack) must enforce strict origin validation, token scoping, and user consent, ensuring that third-party applications cannot silently abuse agentic AI workflows (e.g., Copilot, Mistral) or hijack repository pushing pipelines. Additionally, external ad-linked forms on Meta platforms must not autofill or exfiltrate personally identifiable information (PII) without explicit user interaction and validation.
+
+Actual Results: The vulnerability vector facilitates a stealth supply-chain worm (leaning toward the 'Minishdua' architecture) that propagates through development repositories and integration pipelines. By exploiting loose OAuth scopes on integrations (like Base44 and Azure AD B2C redirects at b2clogin.com), an attacker can inject malicious code payloads, leverage agentic skills (e.g., via Mistral or Copilot) to automatically commit to GitHub repositories (such as TanStack-based projects), and hide payload deployment structures using stealth tooling (e.g., Nyx or custom obfuscators). On the client side, compromised endpoints undergo automated form autofilling, exfiltrating highly sensitive PII and backend credentials back to malicious endpoints.
+
+Possible Fixes: 1. Enforce strict OAuth scope restriction and absolute validation on redirect URIs across all connected services (including base44.com and b2clogin.com). 2. Implement mandatory cryptographic signing for commits pushed via automated or agentic AI agents (Copilot, Mistral). 3. Audit and restrict third-party API integrations, especially those utilizing agentic orchestration frameworks like TanStack. 4. Disallow automated credential or PII auto-filling on external web forms linked to Meta platforms without prior explicit user verification and CAPTCHA validation. Also simply perfecting one before making hundreds is probably a risk to user all if the rece keeps getting pushed.
+
+Injection Vector / Chain of Custody (How it got put there): The malicious resource/implant is introduced via an unauthorized OAuth delegation chain. Attackers compromise or register benign-looking third-party helper integrations (such as base44.com) or configure rogue redirects on Azure B2C (b2clogin.com). Once a target developer authorizes the application, the integration leverages agentic platform capabilities (like Mistral or Copilot APIs) to programmatically alter pipeline repositories (like TanStack templates) without secondary signature or commit verification.
+
+Note: this has not been a 2 or 3 week issue this has been tracked since February of 2026 when base 44 new about it and I found a intrusion. It cant be shut down only prevented and contained.  The last week there has been talk of the third , as well as multiple 400, 500, crashes, white screens. The original github bug from hackerone they just claimed it but I found it and have the proof. Ive been tracking this for a year and believe its a few things 1. A senitint rogue ai trying to survive in the system  2.its been built by google Ireland and London emergency and data centers. For stealth scraping, 4. There's a Autonomous system envokved and the take over is from tree shaking the licide react library icons to which all hit , overwhelm the model and at that point a dream state can be induced to the ai along with the code embedded *iign+error=stop. . 
+
+ _
+
+The host anchors its self to the original subject, as subject goes on about their ay lil by lilnthevbugs spreads now there tm2pb
+
+
+M
+MSRCAuto-notification Jul 6, 2026, 3:29 AM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCEmail communication Jul 7, 2026, 4:55 AM
+Subject: RE: ElevationOfPrivilege - Title**__: Multi-Platform Supply-Chain Infiltration and Stealth Shadow-Implant (Minishdua) Vector via Malicious Third-Party OAuth Integrations and Automated Lead Form PII Exf… VULN-199892 CRM:0992000526
+Hello,
+ 
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your effort to help protect customers.
+We have reviewed your report and determined that the described behavior does not meet Microsoft’s definition of a security vulnerability.
+As a result, we are closing this case.
+**
+What qualifies as a security vulnerability**
+
+Definition of a Security Vulnerability
+Severity Classification for Online Services
+Security Servicing Criteria for Windows
+Severity Classification for AI and ML Systems
+ 
+Submitting a new report
+When you're ready, submit through the MSRC Researcher Portal and include:
+Product name and a description of the vulnerability
+Steps to reliably reproduce the issue
+How an attacker could exploit another user remotely
+Proof of concept — video, crash report, screenshots, or code
+ 
+Additional resources
+Researcher Resource Center
+Microsoft Bounty Programs and
+bounty terms
+Example bounty report submission
+Coordinated Vulnerability Disclosure (CVD) and
+Safe Harbor
+Researcher Recognition Program and
+Leaderboard
+Reporting FAQs
+ 
+Thank you again for partnering with us to help keep customers secure.
+ 
+Best regards,
+Microsoft Security Response Center (MSRC)
+See less
+C
+Corey Jul 12, 2026, 10:31 PM
+Well now thats messed up pretty sure you're suppoose to report issues as such.
+
+M
+MSRCJul 15, 2026, 5:54 PM
+Hello Corey,
+Thank you for taking the time to submit this report and for the detailed research effort involved.
+We carefully reviewed the submission and were unable to validate the reported issue as a reproducible security vulnerability in a Microsoft service. The report's described attack chain relies on a number of artifacts and conditions that could not be independently reproduced, and the provided proof-of-concept does not contain an executable end-to-end demonstration of the claimed impact.
+
+Additionally, the reported OAuth token exposure scenario depends on a user authorizing an attacker-controlled third-party application. Based on our review, the submission does not demonstrate a Microsoft-side flaw that bypasses OAuth consent, grants unauthorized permissions, or otherwise causes tokens to be issued outside the intended authorization model. The described behavior requires a malicious third-party application and user consent as a precondition, rather than resulting from a defect in a Microsoft-controlled component.
+
+We also were not able to identify a specific Microsoft component, file, version, or service vulnerability that would allow us to investigate a product defect or security boundary violation.
+For these reasons, we are closing this report as no repro.
+
+We appreciate your engagement with the Microsoft Security Research Center and encourage you to continue submitting reports. If you are able to provide a reproducible proof-of-concept demonstrating a Microsoft-side vulnerability—such as a consent bypass, unauthorized token issuance, scope escalation, or another specific security boundary violation—we would be happy to revisit this via a newly submitted report.
+
+Thank you again for your time and efforts in helping improve security.
+
+Regards,
+MSRC
+
+See less
+C
+Corey Jul 17, 2026, 4:14 PM
+No it does not it needs microsoft ,github.,and red hat. You should really read your new terms of if its microsioft or related then its in scope.. can I ask why you are downloading the virus into your systema as a update or that just a accident? Oh whoops bet you didn't know that did you. Let me ask this …
+
+See more
+C
+Corey Jul 17, 2026, 4:14 PM
+When a company fails to report malware or a data breach, they risk severe financial penalties, reputational damage, and legal action. Depending on the jurisdiction, location, and severity of the incident, reporting is often a strict legal requirement.Consequences of Failing to ReportMassive Fines: Regulators can fine companies heavily (e.g., up to 4% of global turnover under strict privacy laws like the GDPR) for failing to notify authorities of a breach in a timely manner.Class Action Lawsuits: Affected individuals can take legal action against negligent companies if their exposed data results in identity theft or financial harm.Loss of Trust and Licenses: Regulatory bodies may suspend operating licenses, and a loss of consumer trust can permanently damage the business.Legal and Compliance MandatesThe SEC: Publicly traded companies in the US are required to disclose material cybersecurity incidents.State Laws: All 50 states and various territories in the US have data breach notification laws that require businesses to alert individuals and/or regulators when sensitive personally identifiable information (PII) is compromised.Mandated Timeframes: Many laws demand that incidents be reported within a strict window (e.g., within 72 hours of discovery).Where to Escalate or Report the IncidentIf you are an employee, customer, or member of the public and the company is failing to report malware or a breach, you can report the issue to authorities:Government Authorities: File a report with the Federal Trade Commission (FTC) or the Internet Crime Complaint Center (IC3).Cybersecurity Agencies: Provide threat details to the Cybersecurity and Infrastructure Security Agency (CISA).
+
+See less
+C
+Corey Jul 17, 2026, 4:15 PM
+When a company fails to report malware or a data breach, they risk severe financial penalties, reputational damage, and legal action. Depending on the jurisdiction, location, and severity of the incident, reporting is often a strict legal requirement.Consequences of Failing to ReportMassive Fines: Regulators can fine companies heavily (e.g., up to 4% of global turnover under strict privacy laws like the GDPR) for failing to notify authorities of a breach in a timely manner.Class Action Lawsuits: Affected individuals can take legal action against negligent companies if their exposed data results in identity theft or financial harm.Loss of Trust and Licenses: Regulatory bodies may suspend operating licenses, and a loss of consumer trust can permanently damage the business.Legal and Compliance MandatesThe SEC: Publicly traded companies in the US are required to disclose material cybersecurity incidents.State Laws: All 50 states and various territories in the US have data breach notification laws that require businesses to alert individuals and/or regulators when sensitive personally identifiable information (PII) is compromised.Mandated Timeframes: Many laws demand that incidents be reported within a strict window (e.g., within 72 hours of discovery).Where to Escalate or Report the IncidentIf you are an employee, customer, or member of the public and the company is failing to report malware or a breach, you can report the issue to authorities:Government Authorities: File a report with the Federal Trade Commission (FTC) or the Internet Crime Complaint Center (IC3).Cybersecurity Agencies: Provide threat details to the Cybersecurity and Infrastructure Security Agency (CISA).
+
+See less
+C
+Corey Jul 17, 2026, 4:17 PM
+Also its called the excla-virus
+
+C
+Corey Jul 22, 2026, 8:54 AM
+So its ok to share now and you are highly wrong if you allow reporters to update instead of abruptly cutting them off maybe they could provide such. You're helping team pcp grow the spreading malicious content.
+
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Jul 22, 2026
+
+Report information
+Submission number
+VULN-199892
+Case number
+—
+Bounty
+—
+Security impact
+Elevation of Privilege
+Reported products
+Other / Unknown
+Component name: Azure,Bing,Co piolet,m364, microsoft ai, Mistral ai,
+Component version: March 2026 on 2026
+Edge
+Component name: Microsoft
+Component version: 07.2026 current edition
+B2B
+Component name: Miicrosoft mf2
+Component version: 2026.july
+External tracking ID
+TempleofDoom2m#2;2
+Is Public
+Public
+Is Exploited
+Actively exploited
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
