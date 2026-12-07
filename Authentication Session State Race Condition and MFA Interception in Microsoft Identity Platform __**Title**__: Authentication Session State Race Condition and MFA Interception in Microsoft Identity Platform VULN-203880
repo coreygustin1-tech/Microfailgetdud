@@ -1,0 +1,179 @@
+shadowfixed and made public after submission to msrc.)
+Microsoft
+
+Account manager for Corey Gustin
+Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+__**Title**__: Authentication Session State Race Condition and MFA Interception in Microsoft Identity Platform
+__**Title**__: Authentication Session State Race Condition and MFA Interception in Microsoft Identity Platform
+VULN-203880
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+
+Screenshot_20260722_063108_Chrome.jpg was uploaded
+Jul 22, 2026, 8:20 AM
+
+Screenshot_20260717_201408_Chrome.jpg was uploaded
+Jul 22, 2026, 8:21 AM
+
+Screenshot_20260717_180812_Chrome.jpg was uploaded
+Jul 22, 2026, 8:22 AM
+
+Screenshot_20260717_170546_Chrome.jpg was uploaded
+Jul 22, 2026, 8:23 AM
+S
+Submitter created this report.
+Jul 22, 2026, 8:23 AM
+
+Description
+Reproduction steps
+REPRODUCIBLE STEPS**__:
+
+[Step 1]: 1. Initiate a mock login request to the target Microsoft identity provider endpoint on behalf of the victim's user ID, causing an MFA push notification or token generation phase.
+
+[Step 2]: 2. Spawn a multi-threaded parallel execution loop that periodically polls the token redemption endpoint using the same state or correlation transaction identifier.
+
+[Step 3]: 3. Wait for the victim to approve the legitimate MFA notification on their mobile device or enter the received verification code.
+
+[Step 4]: 4. Observe that the concurrent background thread captures the validated authentication state, exchanging it for a valid session token (JWT/Session Cookie) before the victim's primary browser completes the cycle.
+
+[Step 5]: 5. Verify that the victim's client receives an authentication error (e.g., 'invalid/reused state'), prompting them to request a new token, while the attacker's session remains active and persistently authorized.
+
+PROOF OF CONCEPT (POC):
+
+REMOVED FOR PUBLIC POSTING AND SAFETY**
+
+
+I promise to always test with the up most respect and rule abiding intentions.
+
+ All processes, steps, information here in, is true. All reports will be complete as is
+
+ allowable within the rules of engagement & terms of testing for the target.
+
+Best regards,
+
+C.G.
+
+Description
+Target/Site Tested: https://login.microsoftonline.com/common/oauth2/v2.0/token
+Severity Level & Scoring: Urgent - 9.0 (CVSS v3.1)
+Hacking Skill Needed: [ medium ]
+User Interaction Needed: [ Yes ]
+Threat Concern: This vulnerability presents a direct risk of session takeover for high-privilege Microsoft accounts, including the Microsoft Security Response Center (MSRC) portal. Traditional defensive classifications might misinterpret this as a standard clickjacking attempt; however, it is a critical authentication state synchronization issue (race condition/token-theft role reversal) where unauthorized sessions hijack the authenticated state without direct UI manipulation.
+Expected Results: Under secure conditions, the identity provider must ensure that authentication state transitions (such as authorization code exchanges and multi-factor authentication tokens) are strictly bound to a single session context, atomically consumed, and thoroughly rate-limited. Once an authorization state or MFA transaction is initiated by a specific browser session, it must not be queryable, interceptable, or resolvable by an concurrent unauthorized session, even during a high-frequency (bulk request) condition.
+Actual Results: An attacker can execute a high-volume request campaign (MFA fatigue/bombing) to force concurrent authentication states. During the processing window, if the victim attempts to complete MFA, a race condition allows the attacker's concurrent process to redeem the valid authorization token or session identifier before the victim's client registers the completion. Due to flawed session cleanup and lack of state-session synchronization, the attacker sustains the active session state even when subsequent re-authentication flows are triggered, resulting in persistent unauthorized access.
+Possible Fixes: 1. Enforce strict single-use (one-time execution) constraints on authorization codes and session verification endpoints.
+
+Implement cryptographic binding (such as PKCE or FIDO2/WebAuthn) to tie the MFA verification to the unique physical device/browser session that initiated the request.
+Enforce strict rate-limiting on MFA validation attempts per IP and per user account to mitigate MFA fatigue and concurrency race conditions.
+Injection Vector / Chain of Custody (How it got put there): The vulnerability is structural and exists inside the identity provider's authentication routing logic. It does not rely on traditional file system injection, but is instead executed by sending parallel, high-frequency HTTP requests targeting the state validation endpoint /oauth2/v2.0/token during an active MFA transaction cycle
+
+M
+MSRCAuto-notification Jul 22, 2026, 8:37 AM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCEmail communication Jul 24, 2026, 12:20 PM
+Subject: RE: RemoteCodeExecution - Title: Authentication Session State Race Condition and MFA Interception in Microsoft Identity Platform VULN-203880 CRM:0942000780
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). We
+appreciate the time you’ve taken to
+submit this report and your commitment to helping protect Microsoft and its customers.
+Your report
+demonstrates the ability to embed content within an <iframe>.
+However, for a scenario to qualify as a clickjacking vulnerability, there must be a user interface element on the target page that, when interacted with (e.g., clicked), results in an action that
+benefits the attacker or harms the user—such as unauthorized changes or data exposure.
+Based on our review, the current behavior does not meet that threshold. If
+you are able to
+demonstrate a specific impact scenario where user interaction leads to unintended consequences, we encourage you to
+submit a follow-up report with those details.
+Want to know what counts as a security vulnerability? Check out these resources:
+Definition
+of Security VulnerabilityFor Online Services Vulnerability Research:Microsoft Vulnerability Severity Classification for Online ServicesFor Windows Vulnerability Research:Microsoft Security Servicing Criteria for WindowsFor Bounty information and current programs:Microsoft Bounty Programs
+ 
+ Ready
+tosubmita new report?please always include the following information in theMSRC
+Researcher Portal:
+Product name and a clear description of the issueStep-by-step instructions to reproduce itHow an attacker could exploit it remotelyA proof-of-concept (e.g., video, crash report,
+screenshots, or code)
+ 
+Thank you
+for your submission.
+We appreciate your partnership to help secure our customers. 
+ 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+C
+Corey Aug 8, 2026, 8:44 PM
+Um where'd my responses go.???
+
+C
+Corey Aug 11, 2026, 10:54 PM
+You uses this all reports used and hid will be double bounty
+
+C
+Corey Aug 11, 2026, 10:54 PM
+I see you started adding crm amd stopped adding vulerbilty numbers
+
+C
+Corey Aug 11, 2026, 10:56 PM
+I see you started adding crm amd stopped adding vulerbilty numbers. Is it me or have you used every single one of my reprots?
+
+C
+Corey Aug 15, 2026, 4:42 AM
+Are there any you haven't allowed employees to take? I have a few names so far
+
+C
+Corey Aug 15, 2026, 4:43 AM
+Wheres it say iframe.
+
+C
+Corey Aug 18, 2026, 4:42 PM
+I see youre getting reports mixed up, so its all the same ai doing the site wide closures…why?
+
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Aug 18, 2026
+
+Report information
+Submission number
+VULN-203880
+Case number
+—
+Bounty
+—
+Security impact
+Remote Code Execution
+Reported products
+MFA
+Component name: B2clogin
+Component version: 07.2026
+Other / Unknown
+Component name: Microsoft research portal
+Component version: Current om mobile device
+External tracking ID
+Secretagent009
+Is Exploited
+Actively exploited
+Is Missed-fix or variant of an existing CVE or previously closed case?
+Missed-fix or variant
+Variant/missed-fix case
+VULN-198416
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
