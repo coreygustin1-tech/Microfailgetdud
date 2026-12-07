@@ -1,0 +1,233 @@
+MARKED AS PUT IF SCOPE WAS USED AND SHADOWFIXED)
+Microsoft
+
+Account manager for Corey Gustin
+Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Msrc hidden r.c.e. within triage comments on portal
+Msrc hidden r.c.e. within triage comments on portal
+VULN-200601
+
+
+This case is now closed. See the activity feed for resolution details. Please reply on this case only if you have new information or questions about an upcoming disclosure.
+
+Screenshot_20260709_170621_Chrome2.jpg was uploaded
+Jul 9, 2026, 5:34 PM
+S
+Submitter created this report.
+Jul 9, 2026, 5:35 PM
+
+Description
+Reproduction steps
+Reproducible Steps:
+[Step 1: Log in to the MSRC researcher portal.
+[Step 2: Navigate to a thread where reviewers or automated systems have posted comments.
+[Step 3: Select and copy the text containing the icons/symbols.
+[Step 4: Paste the content into a plain text editor or inspect the system clipboard history to reveal the hidden base64-encoded string.
+[Step 5: Decode the base64 content to observe the hidden payload.
+Proof Of Concept (PoC)*:
+
+import base64
+Note& REMOVED FOR PUBLIC POSTING
+
+  
+
+Description
+Hello,
+
+Thanks for the time and consideration of my report, please fully and accurately view all included below. Thank you.
+
+Date: 7/9/2026
+
+Title: Hidden Base64-Encoded Payloads in MSRC Researcher Portal Comments
+
+Target/Site Tested: https://msrc.microsoft.com/report/vulnerability/new
+
+Severity Level & Scoring: Medium - 8.2 CVSS v3.1)
+
+Active exploit
+
+User Interaction Needed: [ Yes 
+
+Site found on:https://msrc.microsoft.com/report/vulnerability/edit/8fad0fbc-a40c-47d6-a0a1-ac38465af4d9
+
+Threat Concern: This vulnerability poses a significant risk to the security of the MSRC ecosystem. By allowing malicious actors to distribute hidden, encoded payloads via the research portal, the platform can be used as a staging ground for phishing or credential theft. Given the sensitivity of the information handled in vulnerability reports, ensuring the portal is free from payload injection is critical to prevent the compromise of security researchers' local environments.
+
+Expected Results: The MSRC researcher portal should sanitize all user-submitted text and icons to prevent the injection of arbitrary hidden data. Under secure conditions, metadata or content embedded within symbols and icons should be stripped or rendered non-executable to ensure the integrity of the communication platform.
+
+Actual Results: The vulnerability allows for the embedding of base64-encoded strings within icon assets or hidden text fields. When a user copies and pastes this content, the hidden payload is transferred to their clipboard. This creates a potential vector for exfiltrating session-related tokens or injecting malicious instructions that could lead to unauthorized actions if the content is interpreted or executed by downstream systems or local clipboard managers.
+
+Possible Fixes: Implement rigorous input sanitization and output encoding for all user-contributed content on the MSRC portal. Strip metadata from uploaded images and icons, and utilize a strict Content Security Policy (CSP) to prevent the execution or unauthorized transmission of data hidden within interface elements. Remove all lucide react or any such related icons that could be embedded. Track embedded coded icons back to lucide react or gothub profile
+
+Injection Vector / Chain of Custody (How it got put there): The malicious resource is introduced via the comment submission feature, where the system fails to validate the integrity of icons and text, allowing base64 payloads to persist in the message database and render on the client side.
+
+Impact: access to researchers comments amd replies, also to be possible a outside attacker has compromised msrc portal
+
+Example usage with extracted clipboard content
+hidden_data = 'SGVsbG8sIHRoaXMgaXMgYSBtYWxpY2lvdXMgcGF5bG9hZA=='
+
+print(f'Extracted Payload: {extract_hidden_payload(hidden_data)}')
+
+I promise to always test with the up most respect and rule abiding intentions.
+
+ All processes, steps, information here in, is true. All reports will be complete as is
+
+ allowable within the rules of engagement & terms of testing for the target.
+
+Image #1 embedded code can be seen in image as the true context in copy am paste but not within the comment recieved,if would not of copied and pasted i wouldn't of noticed such embbedding
+
+Best regards,
+
+C.G.
+
+
+M
+MSRCAuto-notification Jul 9, 2026, 5:50 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCAuto-notification Jul 9, 2026, 5:52 PM
+Thank you for contacting the Microsoft Security Response Center (MSRC). I've opened a case for this issue:
+MSRC Case 126287
+Secretagent0070
+Please only respond or communicate with us using the researcher portal. Also, please keep the details of this case confidential during our investigation. 
+If you are potentially planning on making this issue public after the issue is fixed, we would appreciate the opportunity and time (at least 2 weeks) to review and comment on any document you plan to release prior to the publication.  
+For more information, please see below:
+Microsoft's Approach to Coordinated Vulnerability Disclosure
+https://www.microsoft.com/en-us/msrc/cvd
+Microsoft Bug Bounty Program
+https://www.microsoft.com/en-us/msrc/bounty
+Acknowledgements
+https://portal.msrc.microsoft.com/en-us/security-guidance/acknowledgments
+Online Service Acknowledgements
+https://portal.msrc.microsoft.com/en-us/security-guidance/researcher-acknowledgments-online-services
+MSRC
+
+See less
+C
+Corey Jul 17, 2026, 4:39 PM
+6 days now, over 3 profiles youve taken 25 reports this is last open one if im done wrong again as I have and as youve failed arbitration which inactive option of court fillings id advise view my orher reports at coreygustin1@gmail.com coreygustin6@gmail.com and mrgullable@gmail.com fully and hastily. This is not a game to mess with someone helping life. Youve used my my reports i have the cve logged amd recorded youve posted . Not trying be rude or disrespectful but this is straight human exploitation on many levels. An if you do submitters this way they need to now so they done get used like I have. Thanks I've been respectful and patient but youve used me enough your a billion copreration why extort a disabled indivual which I sort of feel this treatment is cause my class and abilities to act
+
+See less
+C
+Corey Case Status Jul 22, 2026, 8:35 AM
+
+This issue has seemed to progress since report was made
+
+M
+MSRCJul 23, 2026, 6:49 PM
+Hello,
+
+We were unable to reproduce the issue using the information provided and have closed this case. The submitted proof of concept is only a base64 decoder run against a fixed sample string. It shows that base64 text is decodable, which is inherent to base64, and does not involve the portal, a comment submission, or the clipboard. The described attack is content obfuscation that a user must copy, paste, and decode by hand. Any harm then depends on the user running the decoded text in a separate interpreter, which is user-driven social engineering rather than a flaw in the portal.
+
+As such this case is now closed.
+
+Thank you again for working with us.
+
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+C
+Corey Jul 25, 2026, 7:44 PM
+Why? Do you want to switch places? You used this an raised to 9.6!
+
+
+Screenshot_20260725_132547_Chrome.jpg was uploaded
+Jul 25, 2026, 7:52 PM
+
+Screenshot_20260725_192043_Gmail.jpg was uploaded
+Jul 25, 2026, 7:57 PM
+
+Screenshot_20260725_183103_Chrome.jpg was uploaded
+Jul 25, 2026, 7:57 PM
+
+Screenshot_20260725_104632_Chrome.jpg was uploaded
+Jul 25, 2026, 7:57 PM
+
+Screenshot_20260725_101324_Chrome.jpg was uploaded
+Jul 25, 2026, 7:57 PM
+
+Screenshot_20260725_060550_Chrome.jpg was uploaded
+Jul 25, 2026, 7:57 PM
+
+Screenshot_20260725_060629_Chrome.jpg was uploaded
+Jul 25, 2026, 7:57 PM
+
+Screenshot_20260724_171312_Photos.jpg was uploaded
+Jul 25, 2026, 7:57 PM
+
+Screenshot_20260724_113000_Facebook.jpg was uploaded
+Jul 25, 2026, 7:57 PM
+C
+Corey Aug 3, 2026, 5:32 PM
+Oh , gogger , hackers have nothing to do with this report across my platform when I was reported on my other app to , you know , remove the euyk tad… Try to hide it.\nI know i'm at a point on my what I was saying has some legitimacy to it you wouldn't remove tools for the name. Assault learned they have one person after many or you have multiple people.But then system compromising it , without the public knowing
+
+See less
+C
+Corey Aug 8, 2026, 8:46 PM
+Still happening images added
+
+
+Screenshot_20260808_194817_Copilot.jpg was uploaded
+Aug 8, 2026, 8:47 PM
+
+Screenshot_20260808_194833_Copilot.jpg was uploaded
+Aug 8, 2026, 8:47 PM
+C
+Corey Aug 15, 2026, 4:38 AM
+Yeah everything you do has a computer trail
+
+C
+Corey Aug 15, 2026, 4:39 AM
+The platforms compromised and others know it as well thats what happens when you neglect security and submitters
+
+C
+Corey Aug 18, 2026, 4:38 PM
+There's about 7 zero day fixes across my profiles
+
+C
+Corey Aug 18, 2026, 4:40 PM
+The risk is happening through the msrc portal comments, this was also used i have the cve
+
+Type a new message
+
+Case status
+Complete
+This case is closed. Review the Activity feed for details about the outcome.
+
+Last updated Aug 18, 2026
+
+Report information
+Submission number
+VULN-200601
+Case number
+126287
+Bounty
+—
+Security impact
+Remote Code Execution
+Reported product
+Teams
+Component name: https://msrc.microsoft.com/report/vulnerability/edit/8fad0fbc-a40c-47d6-a0a1-ac38465af4d9
+Component version: Mobile & desktop
+External tracking ID
+Secretagent0070
+Is Public
+Public
+Is Exploited
+Actively exploited
+Feedback
+
+Provide feedback
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
