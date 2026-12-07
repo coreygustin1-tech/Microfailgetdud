@@ -1,0 +1,274 @@
+.Another report ghosted and walled...
+Sep 9, 2026, 2:05 AM
+
+Description
+Reproduction steps
+**Steps reproduce ****
+
+09/07/2026 
+
+1.create bug bounty program
+
+2.overly bias ai, or reward for achievements without obeservations  of work
+
+3.ai starts taking all reports to get the rewards
+
+4.reports are posted with microsoft employees, and some blank 
+
+5.word gets around and reports stop submitting reports 
+
+6.safety issues escalate and stock holders get worry and withdrawl 
+
+7.legally liabilities escalate under insufficient knowing
+PROOF-OF-CONCEPT
+
+Create report for traige as normal>with in the submission or poc drop a [malicious app]>as the ai processes the report it reads the malicious codes and intakes it, from there it spreads system to system server to server> poc print 'hello world[attacksystm/adminaccounts-dntalrterrr¡!>'
+
+Description
+Note:update terms and services to current 2026 new terms, ai triage is using outdated improper descionin g under such prompts being outdated 
+
+Risk Catagory below: Tampering:decsion=cause things in a way have been tampered to create a exploitive hand over submitters
+
+C.g 09/07/2026
+
+Mischievous Microsoft's Falls Off
+
+High risk
+
+Site circles around to most outs  m365, co piolet, azure, teams, windows
+
+User Interaction needed; no but proper collaboration of triage is needed
+
+Total reports 50+/-, used 80%+/-, properly accredited 0%
+
+Outcomes very depending on freelance input and time from discontinuing submissions, releasing submissions as have been done prior due to similar issues.  A high priority recurrent submitter should have more assertive grounds then lower smaller batches submitter but not total extortion to the point they all quit and you have no submitters. This is not onky a risk it has no logic in such as the true risk is ai at the front if the line.
+
+Why its stupied: if ai could protect its self it wouldn't need security teams or bug bounties yet  it cant protect against whats being protected from harming it. Simple minded example: a person allergic to bees is sent into extract honey from 🐝 now how's that work out. So the real threat is a code thats surpassed security standards and presents as a high risk r.c.e takeover by simple report submissions. 
+
+Expected results: submitters submits report>bounty program recieves>review>decsion>bounty>yes/no>cve post>acknowledge>repeat 
+
+Actual results> submission>received >closed>cve>repeat>reporter stops
+
+Fix: chain human review(protects ai>ai triage review report for validation >human final review > all sign off create cve> in end submitters is sure to be acknowledged from a mix chain of command and process
+
+NOTE AI SHOULD NEVER BE AT THE START OF TRAIGE THATS JUST IGRNORANT SORRY**
+
+
+M
+MSRCAuto-notification Sep 9, 2026, 2:07 AM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website.  …
+
+See more
+H
+Hackenem4uSep 9, 2026, 2:09 AM
+Readme Skip to main content
+
+Microsoft
+MSRC
+Blog
+2025
+12
+in scope by default
+Evolving our approach to coordinated security research: In scope by default
+MSRC / By Tom Gallagher, VP Engineering, Microsoft Security Response Center / December 11, 2025
+Today at Black Hat Europe, I raised our commitment to customer security through our partnerships with the security research community. 
+
+In an AI and cloud-first world, threat actors don’t limit themselves to specific products or services. They don’t care who owns the code they try to exploit. The same approach should apply to the security community who continue to partner with us to provide critical insights that help protect our customers.
+
+Security vulnerabilities often emerge at the seams where components interact or where dependencies are involved. We value research that takes this broader perspective, encompassing not only Microsoft infrastructure but also third-party dependencies, including commercial software and open-source components.
+
+Starting today, if a critical vulnerability has a direct and demonstrable impact to our online services, it’s eligible for a bounty award. Regardless of whether the code is owned and managed by Microsoft, a third-party, or is open source, we will do whatever it takes to remediate the issue. Our goal is to incentivize research on the highest risk areas, especially the areas that threat actors are most likely to exploit. Where no bounty programs exists, we will recognize and award the diverse insights of the security research community wherever their expertise takes them. This includes domains and corporate infrastructure that are owned and managed by Microsoft.
+
+We call this approach In Scope by Default. It gives clarity to researchers and ensures that we incentivize responsible research wherever our customers may be impacted. Historically, our bounty program has had a defined scope for each eligible product or service. Our new approach expands the program to include all online services by default. It also means new services will be in scope as soon as they are released.
+
+Last year, through our bug bounty program and live-hacking event, Zero Day Quest, we awarded more than $17 million for high-impact security research. The changes we are making today will expand award eligibility, especially for these key areas:
+
+Microsoft-owned domains and cloud services: Security researchers don’t have our insider perspective and are uniquely placed to think like an attacker. By working with us and following our rules of engagement, we can implement mitigations and protections that continually raise the bar against malicious attacks, adding an additional layer of security for our customers.
+
+Third-party code, including open source: If Microsoft’s online services are impacted by vulnerabilities in third-party code – including open source, we want to know. If no bounty award formerly exists to reward this vital work, we will offer one. This closes the gap for security research and raises the security bar for everyone who relies on this code.
+
+As Microsoft and the security community work together, we follow the Rules of Engagement for Responsible Security Research to ensure customer data and privacy is protected. We expect researchers to understand these guidelines before they begin. They can then submit their findings for assessment and coordinated disclosure.   
+
+Keeping our customers secure is our top priority. Our partnerships with the security community are one piece of our broad strategy to ensure security comes first in everything we do. You can read more about the work we are doing across the company in our latest Secure Future Initiative report.
+
+Tom Gallagher, VP Engineering, MSRC
+
+Search blog…
+
+Categories
+MSRC
+Japan Security Team
+Security Research & Defense
+BlueHat
+Bug Bounty Programs
+Microsoft Threat Hunting
+Tags
+Community-based Defense
+Mitigations
+Security Advisory
+Security Update
+Attack Vector
+Exploitability
+Advisory
+Bounty
+Security Research
+Defense-in-depth
+What's new
+Surface Pro
+Surface Laptop
+Surface Laptop Ultra
+Surface RTX Spark Dev Box
+Copilot for organizations
+Copilot for personal use
+Explore Microsoft products
+Windows 11 apps
+Microsoft Store
+Account profile
+Download Center
+Microsoft Store support
+Returns
+Order tracking
+Certified Refurbished
+Microsoft Store Promise
+Flexible Payments
+Education
+Microsoft in education
+Devices for education
+Microsoft Teams for Education
+Microsoft 365 Education
+How to buy for your school
+Educator training and development
+Deals for students and parents
+AI for education
+Business
+Microsoft AI
+Microsoft Security
+Dynamics 365
+Microsoft 365
+Microsoft Power Platform
+Microsoft Teams
+Microsoft 365 Copilot
+Small Business
+Developer & IT
+Azure
+Microsoft Developer
+Microsoft Learn
+Support for AI marketplace apps
+Microsoft Tech Community
+Microsoft Marketplace
+Software companies
+Visual Studio
+Company
+Careers
+About Microsoft
+Company news
+Privacy at Microsoft
+Investors
+Diversity and inclusion
+Accessibility
+Sustainability
+English (United States)
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap
+Contact Microsoft
+Privacy
+Terms of use
+Trademarks
+Safety & eco
+Recycling
+About our ads
+© Microsoft 2026
+
+See less
+H
+Hackenem4uSep 9, 2026, 2:20 AM
+Yes this is google ai however is not in relation to correlation to the report submitted but verifying input that my report is a valid risk and needs addressed. The new scope places all mocrosoft in scope if it is diff then it needs corrected announced
+
+H
+Hackenem4uSep 9, 2026, 2:24 AM
+Biggest risk about all my reports is im a newer freelancer and the systems had nothing but repetitive flaws and risk barriers to protecting intell. Be intergrated means into transportation,military, aviation the technology needs appropriately handled and not how it is with the lack of proper proceeds thanks. …
+
+See more
+M
+MSRCEmail communication Sep 9, 2026, 5:40 PM
+Subject: RE: [EXTERNAL] Re: MSRC -Acknowledgement Notification VULN-222477 CRM:0022165544
+Hello,
+ 
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your effort to help protect customers.
+ 
+We have reviewed your report and determined that the described behavior does not meet Microsoft’s definition of a security vulnerability.
+What qualifies as a security vulnerability
+
+Definition of a Security Vulnerability
+Severity Classification for Online Services
+Security Servicing Criteria for Windows
+Severity Classification for AI and ML Systems
+ 
+Submitting a new report
+When you're ready, submit through the MSRC Researcher Portal and include:
+Product name and a description of the vulnerability
+Steps to reliably reproduce the issue
+How an attacker could exploit another user remotely
+Proof of concept — video, crash report, screenshots, or code
+ 
+Additional resources
+Researcher Resource Center
+Microsoft Bounty Programs and
+bounty terms
+Example bounty report submission
+Coordinated Vulnerability Disclosure (CVD) and
+Safe Harbor
+Researcher Recognition Program and
+Leaderboard
+Reporting FAQs
+ 
+Thank you again for partnering with us to help keep customers secure.
+ 
+Best regards,
+Microsoft Security Response Center (MSRC)
+See less
+H
+Hackenem4uDec 7, 2026, 6:40 PM
+
+Please provide a proper reasoning to such thanks. All closed reports are being moved to github , more than happy remove them. But if msrc can't properly protect their customers, users, and outside contributions, then someone has pick up everywhere they 💩…Am ai isn't gonna do it they just want data for …
+
+See more
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Sep 9, 2026
+
+Report information
+Submission number
+VULN-222477
+Case number
+—
+Bounty
+—
+Security impact
+Tampering
+Reported products
+Teams
+Component name: Microsoft msrc
+Component version: 2026.08
+Privileged Identity Management
+Component name: Msrc
+Component version: Bug review chain
+Self-Service Credential Management
+Component name: Microsoft management
+Component version: Recent
+External tracking ID
+Ionu8♧
+Is Public
+Public
+Is Exploited
+Actively exploited
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
