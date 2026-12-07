@@ -1,0 +1,126 @@
+shadow fixed no credit-marked out of scope 
+
+Microsoft
+
+Account
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+**__: Impediment to Security Reporting: Copilot Mobile App Fails to Generate Thread ID or Share Link When Images Are Attached
+**__: Impediment to Security Reporting: Copilot Mobile App Fails to Generate Thread ID or Share Link When Images Are Attached
+VULN-203869
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+S
+Submitter created this report.
+Jul 22, 2026, 7:12 AM
+
+Description
+Reproduction steps
+REPRODUCIBLE STEPS**__:
+
+[Step 1]: Open the Microsoft Copilot mobile application on an Android or iOS device.
+
+[Step 2]: Initiate a new chat session and upload one or more image files (e.g., an image containing a physical workout plan, or a mock visual prompt injection payload).
+
+[Step 3]: Engage with the AI model so that it responds directly to the uploaded image context.
+
+[Step 4]: Scroll down to the bottom of the thread or open the options menu to locate the 'Share' button or export thread details.
+
+[Step 5]: Observe that the 'Share' button is permanently disabled (grayed out) and no option is provided to retrieve or copy the unique Thread ID, unlike the web interface where this functionality remains operational.
+
+PROOF OF CONCEPT (POC):
+removed for> public posting safety**
+    print(
+This threat has a elevated risk due to the fact of teh website properly functioning while masking the apps failure to provide a thrad flaw. To prove this is a escalated risk prior repeots have been mishandled due to lack of providing threshold id.
+
+Description
+Target/Site Tested: https://play.google.com/store/apps/details?id=com.microsoft.copilot
+Severity Level & Scoring: Medium - 7.0 (CVSS v3.1)
+Hacking Skill Needed: [ easy ]
+User Interaction Needed: [ No ]
+Active
+Enviorment:Found in wild not test enviorment
+Threat Concern: Without the ability to obtain a verifiable Thread ID or a cryptographic share link when images are present, Microsoft's security operations and triage teams cannot validate user-submitted reports of visual prompt injection or adversarial AI manipulation. This vulnerability blocks the channel for reporting critical trust and safety violations occurring within multimodal context windows, allowing exploits of the vision model to propagate without audit trails.
+Expected Results: Under secure and standard operational conditions, the Microsoft Copilot mobile application must consistently generate and expose unique Thread Identifiers (Thread IDs) and permit the generation of shareable conversation links (via the 'Share' functionality) for all sessions. This must hold true regardless of whether the conversation history contains image attachments or multimodal inputs, ensuring that users can reliably export, audit, and submit threat or abuse reports (e.g., prompt injections, jailbreaks, or inappropriate content) directly to Microsoft security triage with verifiable database references.
+Actual Results: When an image is uploaded inside a chat thread on the mobile app, the 'Share' button becomes entirely grayed out/inactive, and the backend/client interface fails to provide a unique Thread Identifier (Thread ID) for export. This results in an absolute failure to establish a chain of custody for security incidents. Users experiencing active prompt injection attacks, malicious outputs, or sensitive data disclosures involving visual inputs cannot report the specific thread context to Microsoft Security Response Center (MSRC). Consequently, these security threats go untriaged and neglected, creating an escalated long-term threat to the platform's safety framework.
+Possible Fixes: Modify the Microsoft Copilot mobile app's state-handling logic to ensure that the thread sharing and export API endpoints are not disabled when images are attached. Store and represent images inside shared threads using secure, short-lived SAS (Shared Access Signature) tokens or anonymized media URLs hosted on Microsoft's Azure CDN, permitting full share-link generation and Thread ID visibility to facilitate security audits and triage reporting.
+Injection Vector / Chain of Custody (How it got put there): The flaw is an architectural state handling restriction inside the Copilot Mobile Client application. The client-side logic checks the message payload for image metadata objects, and upon discovery, restricts the state of the 'Share' action and fails to execute the API call to generate a shared thread UUID, breaking the trust-and-safety reporting flow
+
+Note attached inages: The included images show the threadfailure on the mobile app the thread properly working on co piolet website online,and the app information 
+
+Choose threat: Tampering due to the ability to provide requested info needed the issue prevents users from proceeding to submit such informatiom
+
+
+M
+MSRCAuto-notification Jul 22, 2026, 7:26 AM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website.  …
+
+See more
+M
+MSRCEmail communication Jul 23, 2026, 10:08 AM
+Subject: RE: Tampering - **__: Impediment to Security Reporting: Copilot Mobile App Fails to Generate Thread ID or Share Link When Images Are Attached VULN-203869 CRM:0923000412
+Hi Corey,
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your effort to help protect customers.
+Your report appears to be a bug or product suggestion rather than a security vulnerability. MSRC focuses on security boundary violations, but Microsoft engineering teams accept bugs and suggestions through their feedback and support channels. Please share your observations by utilizing the thumbs down feature within the Copilot mobile app. This will send feedback directly to the product team to review.
+Where to send feedback
+Windows: Open the Feedback Hub app (search "feedback" from the Start menu), pick a category, and submit.
+Microsoft Teams: Follow the steps in Give feedback in Microsoft Teams.
+Other Microsoft products: Submit through the Microsoft Feedback Portal.
+General support: support.microsoft.com.
+What qualifies as a security vulnerability
+Definition of a Security Vulnerability
+Severity Classification for Online Services
+Security Servicing Criteria for Windows
+Severity Classification for AI and ML Systems
+Microsoft Bounty Programs
+Thank you again for partnering with us to help keep customers secure.
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+C
+Corey Jul 25, 2026, 7:40 PM
+Was a security risk i am not still submitting to help when you use a submitters reports theh dont need told what needs to be and doesn't need to be. These are all automated responses 3 profiles 30 reports all to try take everything while doing nothing. How's a right action for 30 taken reports, conversion, unjust enrichment, deceptive acts x3s, aggregated circumstances, attourneys fees, court cost.. then we both need
+
+See less
+C
+Corey Aug 3, 2026, 5:35 PM
+So did you bribe or break them in legal fees haven't heard anything on eclipse in a min?
+
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Aug 3, 2026
+
+Report information
+Submission number
+VULN-203869
+Case number
+—
+Bounty
+—
+Security impact
+Tampering
+Reported product
+Unknown
+Component name: Microsoft
+Component version: Listed in images
+External tracking ID
+Faileddeadthread17b
+Is Public
+Public
+Is Exploited
+Actively exploited
+Is Missed-fix or variant of an existing CVE or previously closed case?
+Missed-fix or variant
+Variant/missed-fix case
+VULN-202614
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
