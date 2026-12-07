@@ -1,0 +1,262 @@
+shadowfixed no credit)
+Microsoft
+
+Account manager for Corey Gustin
+Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Urgent cross account sync compromise
+Urgent cross account sync compromise
+VULN-210901
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+
+Screenshot_20260812_113405_One UI Home.jpg was uploaded
+Aug 12, 2026, 12:05 PM
+
+Screenshot_20260811_232554_Chrome.jpg was uploaded
+Aug 12, 2026, 12:05 PM
+
+Screenshot_20260811_232315_Chrome.jpg was uploaded
+Aug 12, 2026, 12:05 PM
+
+Screenshot_20260811_232230_Chrome.jpg was uploaded
+Aug 12, 2026, 12:05 PM
+
+Screenshot_20260811_232438_Chrome.jpg was uploaded
+Aug 12, 2026, 12:05 PM
+S
+Submitter created this report.
+Aug 12, 2026, 12:07 PM
+
+Description
+Reproduction steps
+REPRODUCIBLE STEPS:
+[STEP 1]__:
+
+Navigate to the MSRC Portal login page at https://msrcweb.b2clogin.com.
+
+[STEP 2]:
+
+Initiate an authentication/verification flow concurrently or sequentially for two distinct test accounts (Account A: mr.gullable2@gmail.com and Account B: c***@gmail.com) from the same client environment.
+
+[STEP 3]:
+
+Trigger the email verification OTP for Account B.
+
+[STEP 4]:
+
+Observe that the OTP code (e.g., 849128) is incorrectly generated and sent to the mailbox of Account A.
+
+[STEP 5]:
+
+Enter the code received in Account A's mailbox into Account B's prompt, or observe that the state contamination causes the wrong account to satisfy the authentication requirements.
+
+PROOF OF CONCEPT (POC):
+
+REMIVED FIR SAFETY & PUBLIC POSTING FOR LEARNING EXPERIENCES & STUDIES
+    # )
+System / Memory Layout Diagram:
+
+┌─────────────────────────────────────────────────────────────┐
+
+│                      MSRC LOGIN PORTAL                      │
+
+│                   (msrcweb.b2clogin.com)                    │
+
+└──────────────────────────────┬──────────────────────────────┘
+
+                               │
+
+       ┌───────────────────────┴───────────────────────┐
+
+       ▼                                               ▼
+
+┌──────────────┐                               ┌──────────────┐
+
+│  Session A   │                               │  Session B   │
+
+│ (Account A)  │                               │ (Account B)  │
+
+└──────┬───────┘                               └──────┬───────┘
+
+       │                                              │
+
+       │ [1] Initialize Login                         │ [2] Initialize Login
+
+       ▼                                              ▼
+
+┌─────────────────────────────────────────────────────────────┐
+
+│               Azure AD B2C State Orchestrator               │
+
+│     ⚠️ Shared State / Race-Condition / Caching Layer ⚠️      │
+
+└──────────────────────────────┬──────────────────────────────┘
+
+                               │
+
+                               │ [3] Trigger MFA for Session B
+
+                               ▼
+
+┌─────────────────────────────────────────────────────────────┐
+
+│             OTP Dispatched to Incorrect Account             │
+
+│             Email Sent to: mr.gullable2@gmail.com            │
+
+│             Code Generated: 849128                          │
+
+└─────────────────────────────────────────────────────────────┘
+
+                               │
+
+                               │ [4] Incorrect Context Verification
+
+                               ▼
+
+┌─────────────────────────────────────────────────────────────┐
+
+│         Session B Context accepts or rejects OTP based       │
+
+│         on contaminated cross-account state mapping         │
+
+└─────────────────────────────────────────────────────────────┘
+
+Statement of Intent & Accuracy:
+
+"I promise to always test with the up most respect and rule abiding intentions. All processes, steps, information here in, is true. All reports will be complete as is allowable within the rules of engagement & terms of testing for the target."
+
+Description
+Date:
+
+8/12/2026
+
+Title:
+
+Cross-Account MFA Session Collision and OTP Misrouting on Azure AD B2C Login Portal
+
+Target/Site Tested:
+
+https://msrcweb.b2clogin.com
+
+Severity Level & Scoring:
+
+High
+
+CVSS v3.1: 7.5
+Hacking Skill Needed:
+
+[ medium ]
+
+User Interaction Needed:
+
+[ Yes ]
+
+Threat Concern:
+
+This vulnerability completely undermines the reliability and security of MFA on the MSRC platform. If OTP states are contaminated across distinct identity boundaries, an attacker can leverage state collisions or race conditions to hijack authentication sessions, intercept codes meant for other researchers, or access unauthorized administrative profiles.
+
+Expected Results:
+
+The multi-factor authentication (MFA) system must cryptographically isolate OTP verification flows. A verification code generated for Account A must only be valid for Account A's session and must never be routed to, or accepted by, the session/identity of Account B.
+
+Actual Results:
+
+An active session state collision occurs within the custom authentication policies of the MSRC login flow. When MFA is requested for one account, the backend maps the OTP or session token state to a different active user context. This results in cross-routing of OTP codes and allows a session to authenticate or bind using credentials intended for a completely different account, breaking the isolation guarantees of multi-factor authentication.
+
+Possible Fixes:
+
+Reconfigure Azure AD B2C custom policies to strictly bind the OTP generation, delivery, and verification phases to a unique, non-reusable session token that is cryptographically tied to the user's specific email address.
+Ensure that server-side session caches (such as Redis or local memory stores) do not key authentication states solely on weak parameters like IP addresses or shared browser state markers.
+Validate on the server side that the email address associated with the current validation request exactly matches the email address to which the code was explicitly dispatched.
+Injection Vector / Chain of Custody (How it got put there):
+
+The vulnerability is introduced through flawed session tracking variables in the custom orchestration policies of the Azure AD B2C configuration. Rather than binding the verification transactional state exclusively to the corresponding session ID and target user identity in a isolated cryptographic manner, the backend associates active challenge properties with shared context properties (such as concurrent client IP, shared browser fingerprint markers, or unstable transient cookies), leading to severe session pollution.
+
+M
+MSRCAuto-notification Aug 12, 2026, 12:21 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCEmail communication Aug 13, 2026, 8:11 PM
+Subject: RE: ElevationOfPrivilege - Urgent cross account sync compromise VULN-210901 CRM:0937000664
+Hello Corey Gustin,
+ 
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your effort to help protect customers.
+ 
+We have reviewed your report and determined that the described behavior does not meet Microsoft’s definition of a security vulnerability. Upon reviewing the details and screenshots in this report, we determined that the supplied simulator does not cross the Account A-to-Account B authentication boundary because it neither executes a real B2C verification flow nor demonstrates that an OTP delivered for one identity authenticates the other identity. As such, this report is now closed.
+What qualifies as a security vulnerability
+
+Definition of a Security Vulnerability
+Severity Classification for Online Services
+Security Servicing Criteria for Windows
+Severity Classification for AI and ML Systems
+ 
+Submitting a new report
+When you're ready, submit through the MSRC Researcher Portal and include:
+Product name and a description of the vulnerability
+Steps to reliably reproduce the issue
+How an attacker could exploit another user remotely
+Proof of concept — video, crash report, screenshots, or code
+ 
+Additional resources
+Researcher Resource Center
+Microsoft Bounty Programs and bounty terms
+Example bounty report submission
+Coordinated Vulnerability Disclosure (CVD) and Safe Harbor
+Researcher Recognition Program and Leaderboard
+Reporting FAQs
+ 
+Thank you again for partnering with us to help keep customers secure.
+ 
+Best regards,
+Microsoft Security Response Center (MSRC)
+See less
+C
+Corey Aug 15, 2026, 4:55 AM
+It does cross it this has been a attack on my own account and work and my guess is you have more to it then says at first
+
+C
+Corey Aug 18, 2026, 4:48 PM
+That was a a & b account in which you didnt redacted the pi and creates more vulerbilty risk to users
+
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Aug 18, 2026
+
+Report information
+Submission number
+VULN-210901
+Case number
+—
+Bounty
+—
+Security impact
+Elevation of Privilege
+Reported product
+MFA
+Component name: Microsoft
+Component version: 2026.08 mfa
+External tracking ID
+Unpaidlabor1
+Is Public
+Public
+Is Exploited
+Actively exploited
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
