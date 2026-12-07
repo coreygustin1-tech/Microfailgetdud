@@ -1,0 +1,113 @@
+
+Microsoft
+
+Account manager for Corey Gustin
+Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Thread failure
+Thread failure
+VULN-202614
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+S
+Submitter created this report.
+Jul 17, 2026, 5:00 PM
+
+Description
+Reproduction steps
+Create thread 
+2.add image
+
+3.try request thread id
+
+4.acknowlegde that screnshots are disallowed with inages 
+
+Description
+When. Asked to share a thread or id log to a conversation with co piolet that has inages, the system prevents you from getting a thread id for such, asking co piolet for debugging or id does not work. This creates a threat cause opem valid reports get mishandled under terms a submitter can not control. 
+
+Expected:gives thread idea
+
+Outcome actual: denies a thread id cause images included 
+
+Threat:importamt
+
+
+M
+MSRCAuto-notification Jul 17, 2026, 5:14 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCEmail communication Jul 17, 2026, 7:15 PM
+Subject: RE: Tampering - Thread failure VULN-202614 CRM:0511000213
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your effort to help protect customers.
+This report doesn't include enough information for us to investigate. Please submit a new report with the details below.
+Information to include in a new report
+Product name and a description of the vulnerabilityExact steps to reliably reproduce the issueHow an attacker could exploit another user remotelyProof of concept — video, crash report, screenshots, or code
+Further reading
+Example bounty report submission — what an actionable report looks like
+What qualifies as a security vulnerability
+Definition of a Security VulnerabilitySeverity Classification for Online ServicesSecurity Servicing Criteria for WindowsSeverity Classification for AI and ML SystemsMicrosoft Bounty Programs
+Thank you again for partnering with us to help keep customers secure.
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+C
+Corey Jul 22, 2026, 6:36 AM
+
+Seriously on
+
+C
+Corey Jul 22, 2026, 6:37 AM
+
+An you wander why triage is overwhelmed i believe this is in my reports of such issue
+
+C
+Corey Assessment Jul 22, 2026, 6:45 AM
+
+Um you went and shadow fixed it like I wouldn't notice are you for real? Im trying be respectful but the exploitation and free labor is way past the extent of need or should be. This needs reopened and escalated. Remember youve been sent notice of arbitray means and failed to hold to such of your own terms…images added showing shadow fix…
+
+See less
+
+Screenshot_20260722_064131_IntentResolver.jpg was uploaded
+Jul 22, 2026, 6:47 AM
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Jul 22, 2026
+
+Report information
+Submission number
+VULN-202614
+Case number
+—
+Bounty
+—
+Security impact
+Tampering
+Reported product
+Copilot, AI + ML, and LLMs
+Component name: Microsoft
+Component version: Co piolet
+External tracking ID
+Lostid23
+Is Public
+Public
+Is Exploited
+Actively exploited
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
