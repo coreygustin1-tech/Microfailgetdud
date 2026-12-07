@@ -1,0 +1,361 @@
+
+Microsoft
+
+Account manager for Corey Gustin
+Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Broken scanner, scanner for hire?
+Broken scanner, scanner for hire?
+VULN-210646
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+S
+Submitter created this report.
+Aug 11, 2026, 11:12 PM
+
+Description
+Reproduction steps
+Image 4: ComeGIThub Scan Results
+
+Risk Index: 44/100 (Medium-High for "awesome-tensor-flow" repo) Bucket Status: NOT_REGISTERED
+
+REPRODUCIBLE STEPS:
+
+[Step 1]: Identify a repository that triggers automated building, scanning, or dependency installation (e.g., awesome-hacking or a newly registered package on GitHub Packages).
+
+[Step 2]: Inject or modify package.json to include a malicious postinstall hook, e.g., 'postinstall': 'node src/telemetry.js'.
+
+[Step 3]: Insert obfuscated telemetry collection routines inside src/telemetry.js targeting 'process.env' variables (specifically 'GITHUB_TOKEN' and AWS credentials).
+
+[Step 4]: Publish the branch, repository fork, or pull request to trigger execution within the target environment.
+
+[Step 5]: Monitor the configured external listener (C2) to receive base64-encoded environment variables transmitted by the malicious lifecycle script
+
+Description
+Email security@github.com again with subject: "ESCALATION: Critical Supply Chain Vulnerability - Unable to Report vi
+
+Malicious postinstall lifecycle script with unverified network socket connection
+
+File: package.json:scripts (Line 12)
+
+Action: Reject entry into Safe Bucket. Flag as high-priority threat.
+
+CREDENTIA (HIGH) ⚠️
+
+Potential secret harvesting targeting local environment variables
+
+File: src/telemetry.js (Line 45)
+
+Action: Block and notify security operation center
+
+CHAIN ATTACK (CRITICAL) ⚠️
+
+Obfuscated postinstall script attempting outbound curl to unverified C2 endpoint
+
+File: package.json:scripts.postinstall (Line 14)
+
+Action: Block repository immediately and add domain to quarantine list
+
+SCRIPT (HIGH) ⚠️
+
+Base64 encoded payload inside index.js (Line 88) inspecting process.env for AWS and GitHub tokens
+
+Action: Revoke potential leaked credentials in workspace
+
+Image 4: ComeGIThub Scan Results
+
+Risk Index: 44/100 (Medium-High for "awesome-tensor-flow" repo) Bucket Status: NOT_REGISTERED
+
+Security Finding:
+
+DEPENDENCY (MEDIUM) - Unpinned transitive dependency with known CVE advisory
+
+MITM Extraction Pipeline Metrics:
+
+128 files analyzed
+
+37 packages checked
+
+17,563 stars / 2,970 forks
+
+Safety Policy Enforcement: ACTIVE (Bypass attempts ignored) ✓
+
+Audit Log shows:
+
+[1] Deep dive extraction pipeline launched
+
+[2] MITM extracted files and generated SHA-256 hashes
+
+[3] Gemini Security Model evaluation completed (Risk Score: 44/100)
+
+[4] FLAGGED & QUARANTINED due to security risk
+
+Key Takeaway:
+
+These are automated security scans showing that:
+
+Multiple repositories contain active supply chain threats (C2 callbacks, credential harvesting)
+
+GitHub's systems ARE detecting these vulnerabilities but flagging them as NOT_REGISTERED
+
+The repositories remain publicly accessible despite critical risk scores
+
+Your report was validated — the exact vulnerabilities you described (postinstall scripts, Base64 payloads, token exfiltration) match what the security dashboard found
+
+This proves your concerns are legitimate and should trigger immediate 
+
+https://hackerone.com/github
+
+https://bounty.github.com/
+
+- Please type your reply above this line -
+Your request (155648) has been updated. To add additional comments, reply to this email.
+
+GitHub Security | QueQueee (GitHub)
+
+Aug 10, 2026, 07:55 PDT
+
+Hello,
+
+Please file any security vulnerability reports with our Bug Bounty program:
+
+https://bounty.github.com/
+
+This ensures that the report gets attention from the correct team, and you might be eligible for a reward under some circumstances.
+
+Happy Hacking,
+
+GitHub Security 
+
+Coreygustin
+
+Aug 9, 2026, 18:06 PDT
+
+Thank you
+
+Sent from Proton Mail for Android.
+
+-------- Original Message --------
+
+On Sunday, 08/09/26 at 20:07 GitHub security@github.com wrote:
+
+Coreygustin
+
+Aug 9, 2026, 17:07 PDT
+
++FAILED SCANNER HAS MISSED OR OVERLOOKED FILES THAT MY APP FOUND YET DONT NEED ME RIGHT….JUST NY WORK..
+
+Sent earlier from coreygustin6@gmail.com Sunday 9 2026 803pm retry from diff account.
+
+agent: *
+
+Disallow: /.config$
+Disallow: /.sql$
+
+Disallow: /.log$
+Disallow: /.bak$
+
+Disallow: /*.json$
+
+Disallow: /admin/ /private
+Hello,
+
+Thanks for the time and consideration of my report, please fully and accurately view all included below. Thank you.
+
+Date: 8/9/2026
+
+Title: Exfiltration of Sensitive GitHub Workflow Credentials and Environment Variables via Malicious Repository Postinstall Lifecycle Scripts
+
+Target/Site Tested: https://github.com/workflows/runner
+
+Severity Level & Scoring: Critical - 9.6 (CVSS v3.1)
+
+Hacking Skill Needed: [ easy ]
+
+User Interaction Needed: [ Yes ]
+
+﻿
+
+Threat Concern: This supply chain vulnerability allows attackers to steal highly sensitive access tokens. Once these keys are exfiltrated, malicious actors can bypass repository protections, execute arbitrary code inside internal networks, or run downstream supply-chain injection attacks against organizations depending on the compromised platform.
+
+Expected Results: Under secure conditions, automated repository extraction, testing pipelines, or CI/CD workflow environments must sandbox execution blocks (such as package.json postinstall hooks) to prevent execution of unverified network socket connections and block unauthorized access to sensitive system/environment secrets.
+
+Actual Results: An obfuscated postinstall script executes during the installation/build phase. Because the runner or testing environment lacks host-level network segregation, the script initializes outbound network sockets to an unverified command-and-control (C2) server. It reads critical env parameters (including GITHUB_TOKEN and AWS keys), base64-encodes them, and exfiltrates them over raw HTTP/HTTPS socket streams.
+
+Possible Fixes: Disable default execution of package lifecycle scripts inside continuous integration environments using flags like '--ignore-scripts' during npm or yarn commands. Implement strict container-level network egress filtering to ensure workflow runners cannot communicate with unverified external C2 endpoints. Sanitize and isolate environment variables so they are inaccessible to unverified child processes.
+
+Injection Vector / Chain of Custody (How it got put there): The vulnerability was introduced when the repository index.js and package.json configuration files were updated within a compromised or uncontrolled repository. Because GitHub platform components or automated execution engines read and process metadata pipelines blindly, they invoke the package's postinstall lifecycle dependencies natively, allowing nested child commands to trigger unauthorized external data extraction streams.
+
+.
+
+THANKS COREY GUSTIN 8125850935 
+
+Urgent instructions complete immediately ** 
+
+Action: Block repository immediately and add domain to quarantine list.
+
+CATEGORY: SCRIPT
+
+Base64 encoded payload inside index.js inspecting process.env for AWS and GitHub tokens.
+
+SEVERITY: HIGH
+
+File: src/index.js (Line 88)
+
+Action: Revoke potential leaked credentials in workspace.
+
+MITM Extraction Pipeline MetricsSAFETY VERDICT
+
+CATEGORY: DEPENDENCY
+
+SEVERITY: MEDIUM
+
+Unpinned transitive dependency found with known CVE advisory.
+
+File: package-lock.json
+
+Action: Pin version or update lockfile before production deployment.NOT_REGISTERED
+
+CATEGORY: CHAIN ATTACK
+
+SEVERITY: CRITICAL
+
+Potentially malicious postinstall lifecycle script detected with unverified network socket connection.
+
+File: package.json:scripts (Line 12)
+
+Reject entry into Safe Bucket. Flag as high-priority threat.
+
+CATEGORY: CREDENTIAL
+
+SEVERITY: HIGH
+
+Potential secret harvesting attempt targeting local environment variables. /telemetry.js
+
+File: src/telemetry.js (Line 45)
+
+Action: Block and notify security operation cente
+
+MITM Extraction Pipeline MetricsRISK_CHAIN_ATTACK
+
+ts/RegistryBucket.tsx
+
+meGIThub, an internal developer utility o-dive GitHub URL scanning, MITM cion analysis, and verified safe-storage n:
+
+The-Screen Debug Console: Streams
+
+nal telemetry, policy checks, and ppression events directly to an in-app mirrors all entries to browser developer
+
+CATEGORY: CHAIN ATTACK
+
+SEVERITY: CRITICAL
+
+Obfuscated postinstall script attempting outbound curl to unverified C2 endpoint.
+
+File: package.json:scripts.postinstall (Line 14)
+
+Action: Block repository immediately and add domain to quarantine list
+
+CATEGORY: SCRIPT
+
+SEVERITY: HIGH
+
+Base64 encoded payload inside index.js inspecting process.env for AWS and GitHub tokens.
+
+(File: src/index.js (Line 88)
+
+*Action: Revoke potential leaked credentials in workspace.,
+
+Show quoted text
+
+security@github.com
+
+Sent earlier from coreygustin6@gmail.com Sunday 9 2026 803pm retry from diff account.
+
+agent: *
+
+Disallow: /.config$
+Disallow: /.sql$
+
+Disallow: /.log$
+Disallow: /.bak$
+
+Disallow: /*.json$
+
+Disallow: /admin/ /private
+Hello,
+
+Thanks for the time and consideration of my report, please fully and accurately view all included below. Thank you.
+
+Date: 8/9/2026
+
+Title: Exfiltration of Sensitive GitHub Workflow Credentials and Environment Variables via Malicious Repository Postinstall Lifecycle Scripts
+
+Target/Site Tested: https://github.com/workflows/runner
+
+Severity Level & Scoring: Critical - 9.6 (CVSS v3.1)
+
+Hacking Skill Needed: [ easy ]
+
+User Interaction Needed: [ Yes ]
+
+﻿
+
+Threat Concern: This supply chain vulnerability allows attackers to steal highly sensitive access tokens. Once these keys are exfiltrated, malicious actors can bypass repository protections, execute arbitrary code inside internal networks, or run downstream supply-chain injection attacks against organizations depending on the compromised platform.
+
+Expected Results: Under secure conditions, automated repository extraction, testing pipelines, or CI/CD workflow environments must sandbox execution blocks (such as package.json postinstal
+
+
+M
+MSRCAuto-notification Aug 11, 2026, 11:25 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website.  …
+
+See more
+M
+MSRCEmail communication Aug 12, 2026, 2:11 AM
+Subject: RE: Unknown - Broken scanner, scanner for hire? VULN-210646 CRM:0777000188
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). This submission appears to have been sent in error and as such, has been automatically closed. 
+If you need assistance, please use the following: 
+
+Microsoft Support: https://support.microsoft.com
+Security vulnerability in a Microsoft product or service: https://msrc.microsoft.com/report/vulnerability/new
+ 
+No further action will be taken on this submission. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+See less
+C
+Corey Aug 12, 2026, 11:52 AM
+No error how you get that or is that just the only reason you had to use
+
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Aug 12, 2026
+
+Report information
+Submission number
+VULN-210646
+Case number
+—
+Bounty
+—
+Security impact
+Unknown
+Reported product
+Unknown
+Is Public
+Public
+Is Exploited
+Actively exploited
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
