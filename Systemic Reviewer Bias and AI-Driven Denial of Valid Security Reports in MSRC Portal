@@ -1,0 +1,160 @@
+Severe infrastructure shaded threat*
+Microsoft
+
+Account manager for Corey Gustin
+Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+*Severe infrastructure shaded threat*
+*Severe infrastructure shaded threat*
+VULN-198907
+
+
+This case is now closed. See the activity feed for resolution details. Please reply on this case only if you have new information or questions about an upcoming disclosure.
+S
+Submitter created this report.
+Jul 1, 2026, 4:13 PM
+
+Description
+Reproduction steps
+Reproducible Steps*__:
+
+[Step 1: Log in to the MSRC Researcher Portal.
+
+step 2]: Submit a detailed, high-impact security vulnerability report following standard guidelines.
+
+Step 3]: Observe the triage response, specifically looking for indicators of automated rejection or lack of technical justification.
+
+step 4]: Monitor for inconsistencies between reported severity and the reviewer's provided assessment or dismissal reason
+
+Proof Of Concept (PoC):
+
+import requests
+
+
+
+
+
+# 
+ C.g
+
+Description
+Title*__: Systemic Reviewer Bias and AI-Driven Denial of Valid Security Reports in MSRC Portal
+
+Target/Site Tested: https://msrc.microsoft.com/report
+
+Severity Level & Scoring: Medium - 6.5 (CVSS v3.1)
+
+Hacking Skill Needed: [ medium 
+
+User Interaction Needed: [ No 
+
+Threat Concern: This issue impacts the entire Microsoft security ecosystem. If reviewers or AI systems are programmed to deny legitimate reports, the organization remains exposed to critical risks. This lack of transparency alienates the global security research community and degrades the effectiveness of the MSRC as a whole.
+
+Expected Results: Security researchers expect a transparent, fair, and evidence-based assessment process for vulnerability reports submitted to the MSRC Researcher Portal. All submissions should be evaluated based on technical merit and security impact without arbitrary or automated suppression.
+
+Actual Results: The utilization of AI-driven triage or biased reviewer workflows to suppress high-severity security findings undermines the MSRC bounty program's effectiveness. This creates a risk of unpatched vulnerabilities, erosion of researcher trust, and significant reputational damage to the organization, potentially affecting shareholder confidence.
+
+Possible Fixes: Perform an independent audit of the triage review process, implement transparent escalation paths for disputed rejections, and verify that automated AI tools are not being used to suppress or dismiss reports without human technical verification. Indivualize bounty program for the submitters and reviewers hourly/ salary. Submit a signature block at the end of the report that cant be altered till final release.
+
+Injection Vector / Chain of Custody (How it got put there): The issue involves the manipulation of the triage pipeline/decision logic within the MSRC back-end systems, potentially introduced via misconfigured automated triaging heuristics or unjustly acting indivuals. This has happened over several reports. Most get left complete n/a..
+
+
+M
+MSRCAuto-notification Jul 1, 2026, 4:27 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCAuto-notification Jul 1, 2026, 4:30 PM
+Thank you for contacting the Microsoft Security Response Center (MSRC). I've opened a case for this issue:
+MSRC Case 124996
+Gluedlikesuper17
+Please only respond or communicate with us using the researcher portal. Also, please keep the details of this case confidential during our investigation. 
+If you are potentially planning on making this issue public after the issue is fixed, we would appreciate the opportunity and time (at least 2 weeks) to review and comment on any document you plan to release prior to the publication.  
+For more information, please see below:
+Microsoft's Approach to Coordinated Vulnerability Disclosure
+https://www.microsoft.com/en-us/msrc/cvd
+Microsoft Bug Bounty Program
+https://www.microsoft.com/en-us/msrc/bounty
+Acknowledgements
+https://portal.msrc.microsoft.com/en-us/security-guidance/acknowledgments
+Online Service Acknowledgements
+https://portal.msrc.microsoft.com/en-us/security-guidance/researcher-acknowledgments-online-services
+MSRC
+
+See less
+M
+MSRCEmail communication Jul 6, 2026, 1:17 PM
+Subject: RE: [EXTERNAL] Re: MSRC Case 124996Gluedlikesuper17 CRM:0022143841
+Hello Corey,
+Thank you for your message. Could you please reiterate what is your specific request?
+ 
+Regards,
+MSRC
+
+M
+MSRCEmail communication Jul 10, 2026, 6:35 PM
+Hello,
+
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your efforts to help protect Microsoft and our customers.
+
+This submission is assessed as Not a Vulnerability and does not meet the criteria for immediate action.
+
+The report concerns how vulnerability submissions are triaged in the researcher portal, which is a program and process matter rather than an exploitable technical flaw. The only technical artifact is an authenticated request that returns the submitter's own report status using the submitter's own session, which operates entirely within the account's own scope and crosses no security boundary. It grants no access to another user's data, no privilege change, and no authentication bypass.
+
+Thank you for your submission. We appreciate your partnership in helping to secure our customers.
+
+Regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+C
+Corey Jul 17, 2026, 4:19 PM
+My request is to quit ripping me off for free I knwi youve used my reports so is it cheaper that way to have to go to court you was notified of arbitrary means and failed to follow such creating a breach if obligation. When a company fails to report malware or a data breach, they risk severe financial penalties, reputational damage, and legal action. Depending on the jurisdiction, location, and severity of the incident, reporting is often a strict legal requirement.Consequences of Failing to ReportMassive Fines: Regulators can fine companies heavily (e.g., up to 4% of global turnover under strict privacy laws like the GDPR) for failing to notify authorities of a breach in a timely manner.Class Action Lawsuits: Affected individuals can take legal action against negligent companies if their exposed data results in identity theft or financial harm.Loss of Trust and Licenses: Regulatory bodies may suspend operating licenses, and a loss of consumer trust can permanently damage the business.Legal and Compliance MandatesThe SEC: Publicly traded companies in the US are required to disclose material cybersecurity incidents.State Laws: All 50 states and various territories in the US have data breach notification laws that require businesses to alert individuals and/or regulators when sensitive personally identifiable information (PII) is compromised.Mandated Timeframes: Many laws demand that incidents be reported within a strict window (e.g., within 72 hours of discovery).Where to Escalate or Report the IncidentIf you are an employee, customer, or member of the public and the company is failing to report malware or a breach, you can report the issue to authorities:Government Authorities: File a report with the Federal Trade Commission (FTC) or the Internet Crime Complaint Center (IC3).Cybersecurity Agencies: Provide threat details to the Cybersecurity and Infrastructure Security Agency (CISA).
+
+See less
+C
+Corey Jul 22, 2026, 8:32 AM
+This creates a risk as to mistreating users leads to discontinuing reports, I know youve used many of my reports as I have seen the cve posted some where yoir biggest exploits since April starting with taking reports for co piolet child restrictions and protections, biolocation tracking, and memory storage within guest sessions. Im not trying be difficult and if my reports were garbage id understand but I dont give anything 40% its always 115% so I've invested a great amount of time to just be shrugged off and wash then repeated. Im not requesting a bunch of my yet one would expect a joint partnership with mutual beneficial impacts. Sorry for any near the line commentscomments but when ya trucks broke down, electric gets shut off so you have go to strangers to get it turned on, your dogs need food and bills are due it paints a diff Pic then that paycheck you see regularly…
+
+See less
+Type a new message
+
+Case status
+Complete
+This case is closed. Review the Activity feed for details about the outcome.
+
+Last updated Jul 22, 2026
+
+Report information
+Submission number
+VULN-198907
+Case number
+124996
+Bounty
+—
+Security impact
+Tampering
+Reported product
+Azure
+Component name: M.s.r.c. Triage
+Component version: Every report
+External tracking ID
+Gluedlikesuper17
+Is Public
+Public
+Is Exploited
+Actively exploited
+Feedback
+
+Survey submitted
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
