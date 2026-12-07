@@ -1,0 +1,90 @@
+
+Microsoft
+
+Account manager for Corey Gustin
+Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Report mishandleing
+Report mishandleing
+VULN-186556
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+S
+Submitter created this report.
+May 7, 2026, 4:55 AM
+
+Description
+Reproduction steps
+1.tell public you will pay them for reporting bugs that qualify
+
+2.Accept reports make reporter wait weeks or days for follow 
+
+3.Mislabel report for anything possible or if not make something up
+
+4.make reporter frustrated and feel used
+
+5.hacker becomes a security vulnerability 
+
+Description
+Critical unethnical treatment injection
+
+Upon having researchers spend time and man work to find and log security issues the reports are not being properly handled. I have 3 legit reports and all have been mislabed to avoid paying. I have contacted support twice in which more bugs were found and ignored by support. I was then given a email which states submissions are no longer accepted. So I resent this is not a submission it's a complaint. At this point I have not heard back and this breaks the trust and transparency between platform and Hunter.  I mean not a point, cent, or even a acknowledgement just ghosted. I've submitted 2 survey request yet still nothing back. I understand not every report is valid yet ones that are should be properly handled. This creates a risk cause if it's done to me and 300 others first word gets around and you loose Hunter cause no one wants work for free. Every hunter lost is a bug gained cause there is no hunter to report it or it's ignored like others. Not me personally however…not me but others may not feel as grand about the treatment if you fix 4 bugs and piss off one hacker that can add 30 bugs it's pointless. Next the terms are being followed by outdated editions of terms and scope. I know if this is how buis is handled then buis will no longer be done with the company. I mean I've seen the example reports and they are a children's book compared to a legit report.  There is no code needed to reproduce this or achieve it by the user. The only action need be from wrongful reviews by Microsoft reviewers. Anyone can be exploited. 
+
+
+M
+MSRCAuto-notification May 7, 2026, 5:09 AM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website.  …
+
+See more
+M
+MSRCEmail communication May 8, 2026, 1:49 PM
+Subject: RE: Unknown - Report mishandleing VULN-186556 CRM:0777000780
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your support in protecting Microsoft and our customers.
+Here is some information on Microsoft’s security vulnerability servicing criteria that may help you in your future research: …
+
+See more
+C
+Corey May 8, 2026, 4:22 PM
+Please get human accessor this is ridiculous…please go view my other reports this was a 'complaint' not a report it can not be closed. Status marked:OPEN
+
+C
+Corey May 20, 2026, 7:21 PM
+
+Ok over the being ripped off…This report will be posted publicly to Facebook, social media, twitter , and X tonight at 1159 am. Also addressed will be the handling of reviewers and wrongful closures
+
+
+Notice of Dispute - Microsoft Software Devices and Services with ArbitrationAgreements 2.pdf was uploaded
+May 24, 2026, 2:52 PM
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated May 20, 2026
+
+Report information
+Submission number
+VULN-186556
+Case number
+—
+Bounty
+—
+Security impact
+Unknown
+Reported product
+Unknown
+Component name: Msrc
+Component version: Android mobile
+Is Public
+Public
+Is Exploited
+Actively exploited
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
