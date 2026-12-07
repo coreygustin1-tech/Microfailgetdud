@@ -1,0 +1,269 @@
+
+Microsoft
+
+Account manager for Corey Gustin
+Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+: Analysis of Potential Framing Vulnerabilities (Clickjacking) on Authentication Endpoints
+: Analysis of Potential Framing Vulnerabilities (Clickjacking) on Authentication Endpoints
+VULN-198416
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+
+Screenshot_20260624_184139_Photos.jpg was uploaded
+Jun 29, 2026, 9:09 PM
+
+Screenshot_20260624_182012_Chrome.jpg was uploaded
+Jun 29, 2026, 9:09 PM
+
+Screenshot_20260624_182352_Chrome.jpg was uploaded
+Jun 29, 2026, 9:16 PM
+
+Screenshot_20260624_182349_Chrome.jpg was uploaded
+Jun 29, 2026, 9:16 PM
+
+Screenshot_20260624_182151_Chrome.jpg was uploaded
+Jun 29, 2026, 9:16 PM
+
+Screenshot_20260624_182115_Chrome.jpg was uploaded
+Jun 29, 2026, 9:16 PM
+
+Screenshot_20260624_182025_Chrome.jpg was uploaded
+Jun 29, 2026, 9:16 PM
+
+Screenshot_20260624_182012_Chrome.jpg was uploaded
+Jun 29, 2026, 9:16 PM
+
+Screenshot_20260624_181916_Chrome.jpg was uploaded
+Jun 29, 2026, 9:16 PM
+
+Screenshot_20260624_181834_Chrome.jpg was uploaded
+Jun 29, 2026, 9:16 PM
+
+Screenshot_20260624_181520_Chrome.jpg was uploaded
+Jun 29, 2026, 9:16 PM
+
+Screenshot_20260624_181858_Chrome.jpg was uploaded
+Jun 29, 2026, 9:16 PM
+S
+Submitter created this report.
+Jun 29, 2026, 9:21 PM
+
+Description
+Reproduction steps
+Reproducible Steps**__:
+
+Step 1: 1. Access the target authentication endpoint using a web browser.
+
+Step 2: 2. Inspect the HTTP response headers sent by the server.
+*Step 3: 3. Check for the presence of 'Conent-Security-Policy: frame-ancestors' or 'X-Frame-Options'.
+
+*Step 4: 4. Verify if modern web browsers block the frame from loading when embedded in a third-party origin.
+
+Proof Of Concept (PoC):
+I promise to always test with the up most respect and rule abiding intentions.
+
+ All processes, steps, information here in, is true. All reports will be complete as is
+
+ allowable within the rules of engagement & terms of testing for the target.
+
+Best regards,
+
+Description
+Target/Site Tested: https://login.microsoftonline.com
+
+Severity Level & Scoring: Medium - 4.3 (CVSS vCVSS:3.1)
+
+Hacking Skill Needed: [ medium ]
+
+User Interaction Needed: [ Yes ]
+
+Threat Concern: Restricting the origins that can frame sensitive endpoints is a standard security best practice to prevent clickjacking and visual spoofing attacks on login portals.
+
+Expected Results: Authentication and authorization endpoints must implement robust frame-protection mechanisms, such as Content Security Policy (CSP) 'frame-ancestors' and 'X-Frame-Options' headers, to prevent unauthorized framing.
+
+Actual Results: If the login endpoint does not enforce restrictive frame protection headers, an attacker could embed the legitimate authentication page inside an unauthorized iframe. This could allow the attacker to trick users into performing unintended actions or interacting with overlays, although modern browsers block cross-origin iframe access to sensitive cookies and input fields by default.
+
+Possible Fixes: Configure the web server to return the 'Content-Security-Policy: frame-ancestors 'none'' (or 'self') header. Ensure legacy clients are protected by serving 'X-Frame-Options: DENY' or 'X-Frame-Options: SAMEORIGIN'.
+
+Injection Vector / Chain of Custody (How it got put there): Lack of server-side configuration enforcing browser-level framing restrictions on login endpoints.
+
+Previously reported:Unfixed variants 
+
+If at any point a bad actor can intercept the mulatifactor authorization token they can use it to gain access to a partail token which when the user logs out it reverses the tokenization and leaves a partial log persisting. This has seemed to be a issue with my account when logging out it says logged out but says im still logged in to my msrc account. 
+
+
+M
+MSRCAuto-notification Jun 29, 2026, 9:35 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCEmail communication Jun 30, 2026, 9:07 PM
+Subject: RE: [EXTERNAL] Re: MSRC -Acknowledgement Notification VULN-198416 CRM:0022143401
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate the time you’ve taken to submit this report and your commitment to helping protect Microsoft and its customers.
+Your report demonstrates the ability to embed content within an <iframe>. However, for a scenario to qualify as a clickjacking vulnerability, there must be a user interface element on the target page that, when interacted with (e.g., clicked), results in an action that benefits the attacker or harms the user—such as unauthorized changes or data exposure.
+Based on our review, the current behavior does not meet that threshold. If you are able to demonstrate a specific impact scenario where user interaction leads to unintended consequences, we encourage you to submit a follow-up report with those details.
+Want to know what counts as a security vulnerability? Check out these resources:
+Definition of Security Vulnerability
+For Online Services Vulnerability Research:Microsoft Vulnerability Severity Classification for Online Services
+For Windows Vulnerability Research:Microsoft Security Servicing Criteria for Windows
+For Bounty information and current programs:Microsoft Bounty Programs
+ Ready tosubmita new report?please always include the following information in theMSRC Researcher Portal:
+Product name and a clear description of the issue
+Step-by-step instructions to reproduce it
+How an attacker could exploit it remotely
+A proof-of-concept (e.g., video, crash report, screenshots, or code)
+ 
+Thank you for your submission. We appreciate your partnership to help secure our customers. 
+ 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+C
+Corey Jul 6, 2026, 3:49 AM
+Here I'll demonstrate it in under 15 seconds read by not jump skpping as I did clearly listen it in the actual results of the action.. want to discuss valid reports now there's a wonderful topic as I've onky had 12-15 and never even given a acknowledgement, or point…a dispute form was filed july 1
+
+C
+Corey Jul 9, 2026, 4:53 PM
+If at any point a bad actor can intercept the mulatifactor authorization token they can use it to gain access to a partail token which when the user logs out it reverses the tokenization and leaves a partial log persisting. This has seemed to be a issue with my account when logging out it says logged out but says im still logged in to my msrc account.
+
+See less
+C
+Corey Jul 9, 2026, 4:55 PM
+You understand all my reports are found in the wild, personal experience s,or actively executable correct?
+
+C
+Corey Jul 9, 2026, 5:05 PM
+You understand all my reports are found in the wild, personal experience s,or actively executable correct?
+
+M
+MSRCJul 9, 2026, 9:56 PM
+Hello Corey,
+
+Thank you for reaching out.
+The details in the report could not help us determine a complete clickjacking exploit chain against a sensitive authentication action from the provided steps, and it described a potential misconfiguration without a demonstrated trust-boundary crossing.
+Please submit a new report with a working sample video proof-of-concept, final redirected endpoint headers, and a step-by-step proof of unintended user action, so we can assess.
+We appreciate your support in strengthening our products and services.
+
+Warm regards,
+MSRC
+
+See less
+C
+Corey Other Jul 10, 2026, 2:21 PM
+The Attack FlowThe Bait: The attacker sends a phishing link (via email or SMS) pointing to a lookalike domain controlled by the attacker.The Proxy Proxying: When the user visits the fake site, the attacker's server fetches the actual login page from the legitimate website and displays it to the user (often inside an iframe or as a direct reverse proxy).MFA Interception: The user enters their credentials and requests an MFA code. The proxy forwards this request to the real server.Token Theft: The user inputs the genuine MFA code into the attacker's page. The proxy sends it to the real server, completes the handshake, and steals the resulting session cookie/auth token.The Error Fakeout: To hide the theft, the attacker's script displays a generic error message stating the "link was invalid" or "session expired." It then redirects the user to the legitimate website to log in again, leaving the user unaware that their active session is now compromised.Key Technical MitigationsStandard MFA (like SMS or Authenticator app TOTP codes) cannot stop this attack because the user willingly types the valid code into the proxy. To block this entirely, organizations must upgrade their authentication defenses.1. FIDO2 / WebAuthn (Passkeys)How it helps: This is the most effective defense against reverse-proxy phishing.The Mechanism: Passkeys and hardware security keys (like YubiKeys) cryptographically bind the authentication token to the specific domain name in the browser's address bar.The Result: If a user is tricked into visiting bank-secure-login.com instead of bank.com, the hardware key detects the wrong domain and refuses to release the credential, instantly breaking the attack.2. Content Security Policy (CSP) frame-ancestorsHow it helps: Prevents attackers from embedding your legitimate login page inside a malicious, invisible iframe.The Mechanism: By deploying a strict CSP header, the browser enforces rules on where the page is allowed to load.The Code:httpContent-Security-Policy: frame-ancestors 'none';
+Use code with caution.(This completely blocks any external site from framing your authentication page).3. Short Token Lifetimes & Continuous Access Evaluation (CAE)How it helps: Limits the window of opportunity if a session token is stolen.The Mechanism: Implementing Microsoft's Continuous Access Evaluation or similar OAuth frameworks allows systems to revoke stolen tokens instantly if critical telemetry changes (such as an immediate, impossible change in the user's IP address or geographic location. If you all are just gona keep using my reports without pay please at least invest a lil more effort as im sure you all are getting paid no disrespect intended just please view other reports within my account multiple have been used. Thanks again for the time c.g
+
+See less
+C
+Corey Jul 10, 2026, 2:41 PM
+To be able to provide higher quality reports itd help to get paid to be able to afford a laptop and proper equip to record scripts and logs, this nee phone doesn't even have a screen recorder on it so I've been more limited then my prior phone with a screen recorder. But c would I request please to show where a video recording is required as its not been and I've not seen any such rule that I remember. An I've read the rules 4 times fully.Theres even tiers for medium grade reports with medium exploit, only low-low are unrewardable. Even then the new rule which keeps getting broken is :IN SCOPE IF ITS MICROSOFT OR MICROSOFT RELATED ITS IN SCOPE BY DEFAUL
+
+See less
+M
+MSRCJul 10, 2026, 11:43 PM
+Hi Corey,
+
+Thank you for your message and we appreciate your diligence.
+
+We reviewed the report, the additional information you recently provided and the screenshots.
+
+It did not have a reproducible proof of concept demonstrating security impact. Modern browsers have built-in protection to block cross-origin iframe attacks at the platform level through the Same-Origin Policy and SameSite cookies. The reverse-proxy phishing scenario you shared depends on social engineering and credential interception, not on frame-protection headers. As a result, we currently do not have enough information to establish this particular finding crosses into the vulnerability threshold.
+
+Having said that, if you can provide clear repro steps steps along with corresponding screenshots or sample video proof of concept - using any standard screen recording method (example for reference : https://support.microsoft.com/en-US/Clipchamp/how-to-make-a-screen-recording . Please note MSRC does not require a specific tool or format) that demonstrates the issue and its impact, please submit a new fresh report and we would be happy to review it.
+
+As such, this report remains closed.
+
+We genuinely value the time and care you have invested.
+
+Thank you again for your continued collaboration and for helping us to strengthen our products and services.
+
+Warm regards,
+MSRC
+
+See less
+C
+Corey Jul 12, 2026, 10:06 PM
+Its more about session and token highjacking then clickjacking
+
+C
+Corey Jul 17, 2026, 3:56 PM
+I provides a poc and steps to reproduce, so you wnat me hack your system and grant the right to do such under safe harbor? I mean its still happening im not the black hat hacker so i cant truly run a full test in a restricted means. But all these reports are said to not be a threat yet there's 25 reports that youve USED!!! NOT PAID FOR! Now that is not onky a security risk your looking at a legal liabilty fir extortion nd unjust compensation. Ive gave you notice arbitrary means and you've failed to properly exercise it to also create a breach of contract multiple times. Knowing defrauding a individual is punishable by 3xs damages in a court aspect. Being yoi breached arbitrary process yoi have eight to not be taken to court… Ive been patient amd more then reasonable but thats ran out. In the end of the day microsoft is their own biggest threat risk and liabilty wise. ALSO THANKS FOR THE ADMISSION OF BEING A HELP FOR FREE!
+
+See less
+C
+Corey Jul 22, 2026, 7:19 AM
+
+Please share where it states that info is required now your overly requesting info I've done provided a fully composed professional report, with all proper info including a fix which is not requested. Please take the time to review my accounts fully over coreygustin1@gmail.com coreygustin6@gmail.com & mr.gullable@gmail as there has been almost 30 reports wrongfully t taken, unpaid for, and used. Also included reports of the mishandling amd wrongful proceeds in the program creating escalated risk over corporate gain and researcher exploitation. Thanks
+
+See less
+C
+Corey Assessment Jul 22, 2026, 7:24 AM
+
+You actually even by the way of response admit such as all my reports have been wrongfully closed and never acknowledged or awarded a dime yet are all over the web under reported cvs postings. Increasing level to 7.0 risk due to the neglect of acting an allowing escalation of issue. As well as adding to …
+
+See more
+C
+Corey Assessment Jul 22, 2026, 7:25 AM
+
+You actually even by the way of response admit such as all my reports have been wrongfully closed and never acknowledged or awarded a dime yet are all over the web under reported cvs postings. Increasing level to 7.0 risk due to the neglect of acting an allowing escalation of issue. As well as adding to the excess in incoming reports which is highly illogical. Im not a one time reporter, and no disrespect but if you intend to request more info for reports amd never pay thats excessive exploitation knowingly acted upon.
+
+See less
+C
+Corey Jul 22, 2026, 7:33 AM
+
+Sorry just a lot of frustration building after 90+ reports between you, google, and others yet never a cent. Im using a cell phone to conduct the risk is am or the risk are not a test they're personal expi. I am not just a bug hunter, im also a user, amd a builder so see all ends of issues. I cant guarantee its a mass event yet I can advise account compromise amd such has been a high rate reoccurring issue with msrc.
+
+See less
+C
+Corey Jul 22, 2026, 7:36 AM
+
+The true risk is a attacker using a payload to intercept the msrc b2bclogin so when a user logs in the actor is granted the access code in which they quickly input before the user amd in such the attacker gets the token and the user has resubmit the mfa request code again. So whwn the user inputs their c …
+
+See more
+C
+Corey Other Jul 22, 2026, 8:39 AM
+
+VULN-203880 new submission merge this submission to updated version 203880 thank you please
+
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Jul 22, 2026
+
+Report information
+Submission number
+VULN-198416
+Case number
+—
+Bounty
+—
+Security impact
+Security Feature Bypass
+Reported product
+Self-Service Credential Management
+Component name: https://login.microsoftonline.com
+Component version: Microsoft msrc portal
+External tracking ID
+Blackice
+Is Public
+Public
+Is Exploited
+Actively exploited
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
