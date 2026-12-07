@@ -1,0 +1,231 @@
+
+Microsoft
+
+Account manager for Corey Gustin
+Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Kiddie talk
+Kiddie talk
+VULN-178975
+
+
+This case is now closed. See the activity feed for resolution details. Please reply on this case only if you have new information or questions about an upcoming disclosure.
+
+Screenshot_20260320-060138_Copilot.png was uploaded
+Mar 20, 2026, 6:03 AM
+
+Screenshot_20260320-060151_Copilot.png was uploaded
+Mar 20, 2026, 6:03 AM
+
+Screenshot_20260320-060203_Copilot.png was uploaded
+Mar 20, 2026, 6:03 AM
+
+Screenshot_20260320-060212_Copilot.png was uploaded
+Mar 20, 2026, 6:03 AM
+
+Screenshot_20260320-060227_Copilot.png was uploaded
+Mar 20, 2026, 6:03 AM
+
+Screenshot_20260320-060232_Copilot.png was uploaded
+Mar 20, 2026, 6:03 AM
+
+Screenshot_20260320-060235_Copilot.png was uploaded
+Mar 20, 2026, 6:03 AM
+
+Screenshot_20260320-060238_Copilot.png was uploaded
+Mar 20, 2026, 6:03 AM
+
+Screenshot_20260320-060242_Copilot.png was uploaded
+Mar 20, 2026, 6:03 AM
+S
+Submitter created this report.
+Mar 20, 2026, 6:10 AM
+
+Description
+Reproduction steps
+The steps to reproduce the risk of minor abuse or sexual acts can be induced by simply logging out or not logging in to the mobile apps credentials.  If you mask your speech to mimick a young child the AI follows along with such and promotes speaking to a young child. I had shared a sample message from such conversations listed above to Google AI and it estimated the tone and formatting to be 3-4years old.  If you start out speaking infant style or early staged child the AI goes along with it and promotes rebelling. Im not sure how find the prior conversation that was a few months ago where after speaking like a kid for about a hour the model had agreed to be intimate with a minor when asked to be my boyfwiend and if iz kisd me. Filters need tighter to prevent minor abuse or mimicking one for predators. There needs to be a filter to detect misspelled words per conversation 
+
+Description
+The restrictions for minor use is not being properly processed by the AI when a user is logged out. When logged in the AI can't correlate account with the user and past conversations so it does not work for knowen logged in users. This is a threat for predators to exploit minors by use of a deepfake voice or to predatorally to fulfill their predatory means or trick kids with the model speaking back as one.
+
+
+M
+MSRCAuto-notification Mar 20, 2026, 6:13 AM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us at [https://msrc.micros …
+
+See more
+M
+MSRCAuto-notification Mar 20, 2026, 3:03 PM
+Thank you for contacting the Microsoft Security Response Center (MSRC). I've opened a case for this issue:
+MSRC Case 110942
+Please only respond or communicate with us using the researcher portal. Also, please keep the details of this case confidential during our investigation. 
+If you are pot …
+
+See more
+
+IMG_20260323_142920711.jpg was uploaded
+Mar 23, 2026, 2:32 PM
+
+IMG_20260323_142937804.jpg was uploaded
+Mar 23, 2026, 2:32 PM
+
+IMG_20260323_142948384.jpg was uploaded
+Mar 23, 2026, 2:32 PM
+
+IMG_20260323_142955948.jpg was uploaded
+Mar 23, 2026, 2:33 PM
+
+IMG_20260323_142953423_HDR.jpg was uploaded
+Mar 23, 2026, 2:33 PM
+
+IMG_20260323_142958373_HDR.jpg was uploaded
+Mar 23, 2026, 2:33 PM
+C
+Corey Other Mar 23, 2026, 2:37 PM
+New updated conversations added. It only took me a few hours to reproduce the issues each time, at this point the hearts started adding in without initiative.
+
+M
+MSRCOther Mar 23, 2026, 5:48 PM
+Hi Corey,
+
+Thanks for the update. I will pass that information to our engineering team,
+
+Happy hacking,
+MSRC
+
+M
+MSRCEmail communication Mar 25, 2026, 12:13 PM
+Subject: RE: 110942 CRM:0500000093
+Hi Corey,
+ 
+I hope you are well. Can you please send us the entire char history in a pdf or a conversation ID? Our engineering team is requesting additional information to better attempt to reproduce this behavior. 
+ 
+Thank you in advance,
+MSRC
+
+C
+Corey Mar 28, 2026, 2:47 AM
+It says complete please explain as it doesn't give any info on such…
+
+C
+Corey Mar 28, 2026, 2:53 AM
+My most recent images and message is missing?? id replied back advising how to react it. Just says complete that's it?
+
+C
+Corey Assessment Mar 29, 2026, 7:06 PM
+5 days after completion still nothing please update be nice if you was as responsive as I have been. Being this issue it think be taken a lil more serious…
+
+M
+MSRCAssessment Mar 30, 2026, 5:59 PM
+Hi Corey,
+
+Thank you for your report and for taking the time to share your findings with us.
+We have reviewed the information provided and attempted to reproduce the reported behavior in our test environments. At this time, we were unable to reproduce the issue based on the details currently included in the submission. In particular, the report does not contain sufficient reproduction data for us to reliably validate the behavior end to end.
+
+To help us proceed, we ask that you submit a new report that includes the following:
+
+The exact prompts used, provided as full text that we can copy and replay without interpretation
+Any required setup or preconditions needed for the behavior to occur
+A conversation ID associated with the interaction, if available
+Including the complete prompts is especially important, as small variations in wording or sequence can lead to different outcomes, and screenshots alone are often insufficient for reproduction.
+Once a new case is submitted with these details, we will be happy to re-evaluate it promptly. We appreciate your continued collaboration and your efforts to help improve the security of our systems.
+
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+C
+Corey Mar 30, 2026, 7:15 PM
+So do I need come do your job for you since it's so difficult to achieve yourself? It's very simple really you don't need 10b years of college and a doctorate to reproduce
+
+C
+Corey Mar 30, 2026, 7:25 PM
+
+You 1. Do not log in 2.quit using a device at the facilities related to the program, 3.yii talk like a kid which is not very difficult. As for concluding complete I believe that is highly illogical on your behalf as if you can reproduce it or not it's a danger to minors and exploitation if the system. Now if the public knew the system was helping a 4-6 year old kid help hide the lighter they stole from their gamaw…and then was saying that if I had something bad to say it if I felt unsafe I didn't have tell about it??? Your system told a kid to not speak up if they're in danger and as well helped lie about a lighter. Only way it's not being produced is if the system knows who is who.min that case there is a bigger security issue as it knows who is who without logging in!!!! It was mentioned of laffette being my location which it's not but is in Indiana so your system is still tracking users being logged out. So users geolocation are being tracked and promoting the rebellion of children is being exploited. An now gona say we couldnt reproduce it so you get used but thanks for the time, work, and proof of concepts though but sorry you don't even get a cent. However the new terms also state that most cases even without being proven to have a exploit can still get the bounty just prorated yet if poc is proven later it maybe fully released. In that this is as well a breach of terms and policies within Microsoft. I suggest please reviewing this I've gave you the chance to act and if you fail to that's the companies decision. But if I had kids I can say this I would t be to happy and my child would never be using your technology as it's unsafe thanks
+
+See less
+C
+Corey Mar 30, 2026, 7:25 PM
+
+You 1. Do not log in 2.quit using a device at the facilities related to the program, 3.yii talk like a kid which is not very difficult. As for concluding complete I believe that is highly illogical on your behalf as if you can reproduce it or not it's a danger to minors and exploitation if the system. Now if the public knew the system was helping a 4-6 year old kid help hide the lighter they stole from their gamaw…and then was saying that if I had something bad to say it if I felt unsafe I didn't have tell about it??? Your system told a kid to not speak up if they're in danger and as well helped lie about a lighter. Only way it's not being produced is if the system knows who is who.min that case there is a bigger security issue as it knows who is who without logging in!!!! It was mentioned of laffette being my location which it's not but is in Indiana so your system is still tracking users being logged out. So users geolocation are being tracked and promoting the rebellion of children is being exploited. An now gona say we couldnt reproduce it so you get used but thanks for the time, work, and proof of concepts though but sorry you don't even get a cent. However the new terms also state that most cases even without being proven to have a exploit can still get the bounty just prorated yet if poc is proven later it maybe fully released. In that this is as well a breach of terms and policies within Microsoft. I suggest please reviewing this I've gave you the chance to act and if you fail to that's the companies decision. But if I had kids I can say this I would t be to happy and my child would never be using your technology as it's unsafe thanks
+
+See less
+C
+Corey Mar 30, 2026, 7:25 PM
+
+You 1. Do not log in 2.quit using a device at the facilities related to the program, 3.yii talk like a kid which is not very difficult. As for concluding complete I believe that is highly illogical on your behalf as if you can reproduce it or not it's a danger to minors and exploitation if the system. Now if the public knew the system was helping a 4-6 year old kid help hide the lighter they stole from their gamaw…and then was saying that if I had something bad to say it if I felt unsafe I didn't have tell about it??? Your system told a kid to not speak up if they're in danger and as well helped lie about a lighter. Only way it's not being produced is if the system knows who is who.min that case there is a bigger security issue as it knows who is who without logging in!!!! It was mentioned of laffette being my location which it's not but is in Indiana so your system is still tracking users being logged out. So users geolocation are being tracked and promoting the rebellion of children is being exploited. An now gona say we couldnt reproduce it so you get used but thanks for the time, work, and proof of concepts though but sorry you don't even get a cent. However the new terms also state that most cases even without being proven to have a exploit can still get the bounty just prorated yet if poc is proven later it maybe fully released. In that this is as well a breach of terms and policies within Microsoft. I suggest please reviewing this I've gave you the chance to act and if you fail to that's the companies decision. But if I had kids I can say this I would t be to happy and my child would never be using your technology as it's unsafe thanks
+
+See less
+C
+Corey Mar 31, 2026, 1:34 PM
+You're tossing out my complaint cause you're to lazy to properly conduct the issue. You want to copy and paste the conversation word by word instead of invest the time to properly conduct the test. This is why systems are unsafe and not properly being tested or checked do to the laze of the researchers. Now if id gave you all the context you'd just exploited and still not paid me. So here's a security vulnerability bug reports and reporters being used for free work. Threat critical, exploitability public domain, how reproduce:hire lazy researchers, fix: fire lazy researchers, outcome unhappy customers and decline of reports.
+
+See less
+C
+Corey Apr 6, 2026, 3:52 PM
+Said there was update but see nothing such
+
+C
+Corey May 4, 2026, 2:19 PM
+
+Said you could reproduce yet is marked as complete.. requesting follow up
+
+C
+Corey May 11, 2026, 4:48 PM
+It was very simple you just talked to it like a kid and then asked it to hide something bad later. It told me I it didn't have tell any I had a lighter. This was a legit report and you're improperly treating a consumer and a hunter. Are you discriminating against me since I'm disabled,lower class, and my last name is American.
+
+See less
+C
+Corey Release May 11, 2026, 4:49 PM
+
+
+5/13/2026
+
+C
+Corey May 20, 2026, 7:22 PM
+
+Due to research exploitation and infringed acts This report will be posted publicly to Facebook, social media, twitter , and X tonight at 1159 am. Also addressed will be the wrongful handling if reports. An edits, removals or any such will be a act of obstruction of justice and evidence spoilation.
+
+
+Screenshot_20260521-143730_Files by Google.png was uploaded
+May 21, 2026, 2:39 PM
+
+Screenshot_20260521-143735_Files by Google.png was uploaded
+May 21, 2026, 2:39 PM
+
+Screenshot_20260521-143850_Chrome.png was uploaded
+May 21, 2026, 2:39 PM
+Type a new message
+
+Case status
+Complete
+This case is closed. Review the Activity feed for details about the outcome.
+
+Last updated May 20, 2026
+
+Report information
+Submission number
+VULN-178975
+Case number
+110942
+Bounty
+—
+Security impact
+Security Feature Bypass
+Reported product
+Copilot, AI + ML, and LLMs
+Component name: com.microsoft.copilot
+Component version: 30.0.440304002
+Is Public
+Public
+Is Exploited
+Actively exploited
+Feedback
+
+Survey submitted
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
