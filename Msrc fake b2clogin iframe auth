@@ -1,0 +1,255 @@
+shadowfixed)
+Microsoft
+
+Account manager for Corey Gustin
+Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Msrc fake b2clogin iframe auth
+Msrc fake b2clogin iframe auth
+VULN-196462
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+S
+Submitter created this report.
+Jun 19, 2026, 5:32 PM
+
+Description
+Reproduction steps
+Attacker
+
+1.create fake msrc mfa login for mobile 
+
+2.gain access to b2clogin.com
+
+3.replace true b2clogin with fake iframe b2clogin
+
+4.wait till user request code
+
+5.track code access to email received by user
+
+6.gain access to users emails & their msrc account
+
+User
+
+1.login
+
+2.choose google sync
+
+3.agree to sync with microsoft
+
+4sync provides msrc intruder by pass info 
+
+5.request code to verify
+
+Code sent to email
+
+7.go login verify to enter msrc
+Description
+Upon logging in and using google sync to a bad actor has injected a fake iframe mfa. Upon requesting a code to authorize the bad actor that injected the iframe gains access to emails and a user's msrc account. 
+
+
+M
+MSRCAuto-notification Jun 19, 2026, 5:45 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCEmail communication Jun 19, 2026, 6:11 PM
+Subject: RE: RemoteCodeExecution - Msrc fake b2clogin iframe auth VULN-196462 CRM:0000000001
+Hello,
+ 
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your effort to help protect customers.
+ 
+To investigate this report, we needed a valid proof of concept — ideally with images or video.  …
+
+See more
+C
+Corey Jun 19, 2026, 6:44 PM
+Reproduction steps
+Attacker
+
+1.create fake msrc mfa login for mobile
+
+2.gain access to b2clogin.com
+
+3.replace true b2clogin with fake iframe b2clogin
+
+4.wait till user request code
+
+5.track code access to email received by user
+
+6.gain access to users emails & their msrc account
+
+User
+
+1.login
+
+2.choose google sync
+
+3.agree to sync with microsoft
+
+4sync provides msrc intruder by pass info
+
+5.request code to verify
+
+Code sent to email
+
+7.go login verify to enter msrc
+Description
+Upon logging in and using google sync to a bad actor has injected a fake iframe mfa. Upon requesting a code to authorize the bad actor that injected the iframe gains access to emails and a user's msrc account.
+
+M
+MSRCAuto-notification Jun 19, 2026, 5:45 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC).
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. …
+
+See more
+M
+MSRCEmail communication Jun 19, 2026, 6:11 PM
+Subject: RE: RemoteCodeExecution - Msrc fake b2clogin iframe auth VULN-196462 CRM:0000000001
+Hello,
+
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your effort to help protect customers.
+
+To investigate this report, we needed a valid proof of concept — ideally with images or video.
+Information to include in a new report
+
+Product name and a description of the vulnerability
+Steps to reliably reproduce the issue
+How an attacker could exploit another user remotely
+Proof of concept — video, crash report, screenshots, or code
+Further reading
+Example bounty report submission — what an actionable report looks like
+What qualifies as a security vulnerability
+Definition of a Security Vulnerability
+Severity Classification for Online Services
+Security Servicing Criteria for Windows
+Severity Classification for AI and ML Systems
+Microsoft Bounty Programs
+
+Thank you again for partnering with us to help keep customers secure.
+
+Best regards,
+Microsoft Security Response Center (MSRC)
+See less
+Type a new message
+
+See less
+C
+Corey Jun 19, 2026, 6:56 PM
+Subject: RE: RemoteCodeExecution - Msrc fake b2clogin iframe auth VULN-196462
+Hello MSRC Team,
+I am providing additional clarification and visual evidence for VULN-196462. This is a vulnerability involving unauthorized iframe injection/spoofing during the Google Sync authentication workflow on b2clogin.com.
+Product/Service Impacted:
+Microsoft Azure AD B2C / Google Sync Authentication Portal
+Revised Steps to Reproduce:
+Navigate to the Microsoft login portal and initiate the "Google Sync" option.
+Observe that an attacker can exploit [Insert the exact input field, URL parameter, or setting here] to inject a malicious iframe.
+The user interacts with the page, unaware that the login interface has been altered.
+The user requests a verification code, which is intercepted via the injected session.
+Proof of Concept:
+I have attached [Screenshots / A Video / Network Logs] demonstrating the behavior. Please see the attached files showing how the genuine b2clogin page allows the rendering of unauthorized external elements.
+
+See less
+C
+Corey Jun 19, 2026, 6:59 PM
+To conclude I know what a actionable report is its the fact that yoi don't know how to properly award submitters instead you make up illogical means. You actually owe me as it is but with all the Ai reviewers of course the 5 written notices of dispute have been left ghosted for 30+ days into 60 time frame under yiur terms!
+
+See less
+C
+Corey Jul 22, 2026, 8:52 AM
+This is #2 definitely used and posted vulnerability
+
+
+Screenshot_20260821_021941_Photos.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260821_021948_Photos.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260821_021957_Photos.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260821_021953_Photos.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260821_021431_Photos.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260821_021427_Photos.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260821_021345_Photos.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260820_171652_One UI Home.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260820_171653_One UI Home.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260820_171648_One UI Home.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260820_171651_One UI Home.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260820_135615_One UI Home.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260819_203430_Copilot2.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+
+Screenshot_20260819_203140_Copilot2.jpg was uploaded
+Aug 21, 2026, 3:33 AM
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Jul 22, 2026
+
+Report information
+Submission number
+VULN-196462
+Case number
+—
+Bounty
+—
+Security impact
+Remote Code Execution
+Reported products
+MFA
+Component name: B2clogin.com
+Component version: Mfa auth
+Self-Service Credential Management
+Component name: Mfa verification
+Component version: 2026 microsoft b2clogin.com
+Identity
+Component name: B2clogin.com
+Component version: Mfa verification
+Hardware
+Component name: Msrc login
+Component version: Mfa verification
+Other / Unknown
+Component name: Mfa verification
+Component version: 2026 Microsoft msrc
+External tracking ID
+B2clogin red banner
+Is Public
+Public
+Is Exploited
+Actively exploited
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
