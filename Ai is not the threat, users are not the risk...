@@ -1,0 +1,445 @@
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Sep 16, 2026
+
+Report information
+Submission number
+VULN-226546
+Case number
+—
+Bounty
+—
+Security impact
+Elevation of Privilege
+Reported products
+Unknown
+Component name: Www.github.com
+Component version: Github
+Unknown
+Component name: Github
+Component version: Online current
+.NET
+Component name: Microsoft
+Component version: Github
+Unknown
+External tracking ID
+Partycreeper*70⚠️⚠️⚠️☣️
+Is Public
+Public
+Is Exploited
+Actively exploited
+Microsoft
+
+Account manager for coreygustin1@gmail.com
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Critical infastfucture intrusion through github and microsoft auto triage
+Critical infastfucture intrusion through github and microsoft auto triage
+VULN-226546
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+
+Screenshot_20260915_182827_Chrome.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_182838_Chrome.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_175458_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_175416_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_175413_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_175404_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_171911_Gmail.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_175355_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_175445_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_175350_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_175253_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_170552_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_150516_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_150519_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260914_201831_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_150456_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_150510_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260914_201807_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+
+bug_report_automated_triage_process_discrepancy_leading_to_premature_closure_in_msrc_portal_workflow 1.txt was uploaded
+Sep 15, 2026, 6:43 PM
+
+bug_report_automated_triage_process_discrepancy_leading_to_premature_closure_in_msrc_portal_workflow.txt was uploaded
+Sep 15, 2026, 6:43 PM
+
+Screenshot_20260915_150459_Photos.jpg was uploaded
+Sep 15, 2026, 6:43 PM
+S
+Submitter created this report.
+Sep 15, 2026, 6:53 PM
+
+Description
+Reproduction steps
+DO NOT WRITE,CHANGE, OR ALTER BELOW THIS LINE!!*
+
+REPRODUCIBLE STEPS:
+[Step 1]: Navigate to the MSRC vulnerability reporting dashboard via a standard browser session.
+
+[Step 2]: Observe the presence of non-standard Base64-encoded strings within communication threads.
+
+[Step 3]: Monitor network console for 'AxiosError' triggers indicating compromised node modules.
+
+[Step 4]: Verify the rendering failure (White Screen of Death) resulting from the execution of the unauthorized AI/ML model payload.
+
+[Step 5]: Check for unexpected telemetry traffic directed towards non-Microsoft endpoints originating from the session.
+
+PROOF OF CONCEPT (POC):
+ Removed for public safety
+
+Attacker pushes embedded code into a respository icon
+2.Next the attacker submits the icon to be pulled
+
+3.github pulls icon
+
+4.Msrc uses github for posting bugs and code as well
+
+5.msrc uses github and overviews a compromised repository 
+
+6.triage turns admin rights over to attacker, or extracts data into a data bucket amd retracts it under a certified trustlet from github
+
+I promise to always test with the up most respect and rule abiding intentions.
+
+All processes, steps, information here in, is true. All reports will be complete as is
+
+allowable within the rules of engagement & terms of testing for the target.
+
+Best regards,
+
+C.G.
+
+┌──────────────┐ github   ┌──────────────┐intrusionlayer    ┌──────────────┐
+
+│ User Session │───►│ MSRC Frontend│───►│ Compromised  │
+
+│ (Researcher) │    │ (Axios Layer)│    │ Dependency   │
+
+└──────────────┘    └──────┬───────┘    └──────┬───────┘
+
+                           │                   │
+
+                           └──────────◄────────┘
+
+                         (Payload Injection/WSOD)
+
+Do not write or alter above this sentence,strict adherence*,,,,,
+
+Description
+Do not write or alter below this line
+
+Date: 9/15/2026
+
+Title: Supply Chain Compromise: Unauthorized Axios-based Infiltration of MSRC Reporting Infrastructure
+
+Target/Site Tested: https://msrc.microsoft.com
+
+Severity Level & Scoring: Critical - 10.0 (CVSS v3.1)
+
+Hacking Skill Needed: [ experienced 
+
+User Interaction Needed: [ Yes 
+
+Threat Concern: This vulnerability constitutes a critical supply-chain compromise affecting the primary platform for secure communication between researchers and Microsoft. Failure to remediate risks the total loss of confidence in the reporting system, potential exfiltration of sensitive vulnerability data, and broader system compromise via compromised AI model outputs.
+
+Expected Results: The Microsoft Security Response Center (MSRC) reporting portal should provide a secure, isolated environment for researchers to submit vulnerability reports without interference from external malicious code or supply-chain-injected dependencies.
+
+Actual Results: The vulnerability involves the execution of unauthorized, third-party code within the MSRC reporting flow, leading to potential telemetry exfiltration, session hijacking, and the 'White Screen of Death' (WSoD) scenario. This impacts the integrity of vulnerability submissions and risks the exposure of confidential research data.
+
+Possible Fixes: 1. Implement strict Subresource Integrity (SRI) checks for all external JavaScript dependencies. 2. Transition away from unvalidated open-source repository dependencies in the production dashboard. 3. Deploy advanced Content Security Policy (CSP) headers to restrict unauthorized script execution. 4. Conduct a full audit of all NPM packages used in the portal's front-end architecture.
+
+Injection Vector / Chain of Custody (How it got put there): The malicious code was introduced via a supply-chain attack on npm dependencies, whereby the 'Axios' module or its linked sub-dependencies were poisoned with code that intercepts browser telemetry and manipulates the DOM on the MSRC dashboard.
+
+Why> a instigator tk the risk at hand is mainly from lack of regards for human review, and scans. There are bulk compromised repositories sitting in github microsofts child company but github ignores tje risk by handing off reporters to hackerone which I wont start there about their malicious content. But year after year f or finacial gain or ai data sets microsoft has ignored its responsibility to do such act. Some repositories and malicous code within github  have been left for 6-10 years not weeks, days or months! These neglected actions have lead others to the malicous content over a extended period of chronological time and allowed the intrusion to progress to a deep layer within the platform and technological enviorment. 
+
+Sites
+
+https://www.cisa.gov/news-events/alerts/2026/04/20/supply-chain-compromise-impacts-axios-node-package-manager
+
+Skip to main contentAccessibility help
+
+National Voter Registration Day
+
+AI Mode
+
+All
+
+Images
+
+Videos
+
+News
+
+More
+
+white screen of death
+
+The White Screen of Death (WSOD) is a critical system error that leaves a device or website showing a completely blank, unresponsive white screen. 
+
+SuperOps
+
+Unlike the famous Blue Screen of Death on Windows, the WSOD usually provides no error codes or text messages to explain what went wrong. 
+
+NinjaOne
+
+ +1
+
+Common Causes
+
+Software and Updates: Corrupted operating system files, failed software updates, or app crashes.
+
+Website Errors: Fatal PHP memory exhaustion or broken plugins and themes, common in platforms like WordPress.
+
+Hardware Issues: Faulty graphics cards, loose display cables, or physical damage to a phone or computer.
+
+Accessibility Glitches: Accidentally triggering extreme screen magnification (zoom) on mobile devices. 
+
+Mobirise Forums
+
+ +4
+
+How to Fix It
+
+Force Restart: Hard reset your computer, phone, or console to clear temporary cache bugs.
+
+Boot in Safe Mode: Start your device with only essential drivers to isolate software conflicts.
+
+Deactivate Plugins/Themes: For websites, access your server files via FTP or cPanel to disable newly added plugins. 
+
+YouTube
+
+·byte further
+
+ +3
+
+Learn how to fix an iPhone stuck on a white screen:
+
+1m
+
+How to Fix iPhone 13 Stuck on White Screen Of Death
+
+353K views · 2 years ago
+
+YouTube · byte further
+
+If you are dealing with a WSOD right now, tell me:
+
+What device or platform is affected (Windows, iPhone, WordPress, etc.)?
+
+What action led to the white screen appearing?
+
+I can give you step-by-step troubleshooting instructions.
+
+Mobirise Forums
+
+A workaround for the "White screen of Death" problem - Mobirise Forums
+
+This is not my personal opinion, but rather a common issue related to insufficient storage. In the past, I worked on projects that…
+
+SuperOps
+
+White Screen of Death: Causes, Fixes & Troubleshooting Tips - SuperOps
+
+The "White Screen of Death" (WSOD) is a formidable and often alarming error that can strike various digital devices and platforms.
+
+JustAnswer
+
+My phone got the white screen of death and switched off. Its not …
+
+White screen freezes and unresponsive power buttons are common in smartphones experiencing system crashes. The white screen of dea…
+
+Show all
+
+what about malware?
+
+Yes, malware can absolutely cause a White Screen of Death (WSOD).
+
+When malicious software infects a device, it often alters or deletes critical system files, hijacks display drivers, or locks the user interface entirely to block you from removing it.
+
+How Malware Causes a White Screen
+
+Ransomware Hijacking: Some older or specific strains of ransomware lock your screen with a blank white window, completely blocking your access to the desktop while demanding a ransom behind the scenes.
+
+Corrupted System Registry: Trojan viruses often modify important Windows registry keys or macOS system files. If they corrupt the files responsible for loading your desktop user interface (like explorer.exe on Windows), the system boots into a blank screen.
+
+Adware & Spyware Conflicts: Aggressive adware can conflict with your graphics card drivers or browser processes, causing the screen rendering engine to crash into a permanent white freeze.
+
+How to Fix a Malware-Induced White Screen
+
+If you suspect malware is locking your screen, you must bypass the normal boot sequence to scan and clean the system:
+
+Boot into Safe Mode with Networking
+
+Safe Mode prevents malicious third-party software from launching automatically when your device turns on.
+
+Windows: Power on your PC, and as soon as the Windows logo appears, hold the physical power button to force a shutdown. Repeat this 3 times to trigger the Automatic Repair screen. From there, navigate to Troubleshoot > Advanced options > Startup Settings > Restart, and select option 5 or F5 for Safe Mode with Networking.
+
+Mac: Turn off your Mac. For Apple Silicon (M1/M2/M3), press and hold the power button until "Loading startup options" appears, select your volume, hold the Shift key, and click Continue in Safe Mode. For Intel Macs, hold the Shift key immediately upon turning on the machine.
+Run an Advanced Malware Scan
+
+Once in Safe Mode, your desktop environment should function normally.
+
+Open your antivirus software or download a reputable secondary scanner (like Malwarebytes).
+
+Run a Full System Scan or Boot-Time Scan to catch deeply embedded rootkits.
+Restore Missing System Files
+
+If the malware is gone but the white screen persists, the virus likely left behind broken system files.
+
+On Windows, open the Command Prompt as Administrator and type sfc /scannnow then press Enter. This utility searches for and repairs corrupted operating system files.
+
+To help you clean your device safely, could you tell me:
+
+What operating system are you using (Windows 11, Windows 10, macOS)?
+
+Are you able to see your mouse cursor on the white screen, or is it completely blank?
+Ask anything
+
+Add images
+
+Add files
+
+Tools
+
+🍌
+
+Create images
+
+Canvas
+
+Gemini 3 models
+
+Fast
+
+Pro
+
+AI Mode response is ready
+
+Ask about
+Do not write, change or alter above or below this row!
+
+
+M
+MSRCAuto-notification Sep 15, 2026, 6:55 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCEmail communication Sep 16, 2026, 7:31 PM
+Subject: RE: ElevationOfPrivilege - Critical infastfucture intrusion through github and microsoft auto triage VULN-226546 CRM:0536000132
+Hello,
+ 
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your effort to help protect customers.
+ 
+We have reviewed your report and determined that the described behavior does not meet Microsoft’s definition of a security vulnerability.
+What qualifies as a security vulnerability
+
+Definition of a Security Vulnerability
+Severity Classification for Online Services
+Security Servicing Criteria for Windows
+Severity Classification for AI and ML Systems
+ 
+Submitting a new report
+When you're ready, submit through the MSRC Researcher Portal and include:
+Product name and a description of the vulnerability
+Steps to reliably reproduce the issue
+How an attacker could exploit another user remotely
+Proof of concept — video, crash report, screenshots, or code
+ 
+Additional resources
+Researcher Resource Center
+Microsoft Bounty Programs and
+bounty terms
+Example bounty report submission
+Coordinated Vulnerability Disclosure (CVD) and
+Safe Harbor
+Researcher Recognition Program and
+Leaderboard
+Reporting FAQs
+ 
+Thank you again for partnering with us to help keep customers secure.
+ 
+Best regards,
+Microsoft Security Response Center (MSRC)
+See less
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Sep 16, 2026
+
+Report information
+Submission number
+VULN-226546
+Case number
+—
+Bounty
+—
+Security impact
+Elevation of Privilege
+Reported products
+Unknown
+Component name: Www.github.com
+Component version: Github
+Unknown
+Component name: Github
+Component version: Online current
+.NET
+Component name: Microsoft
+Component version: Github
+Unknown
+External tracking ID
+Partycreeper*70⚠️⚠️⚠️☣️
+Is Public
+Public
+Is Exploited
+Actively exploited
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
