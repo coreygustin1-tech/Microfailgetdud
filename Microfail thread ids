@@ -1,0 +1,213 @@
+report was submitted 4times and rewrote each ti be closed each time..
+Microsoft
+NOTE-reporters dont make slop, repetive resubmit request create the slop...
+
+Account manager for 
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Input extraction
+Input extraction
+VULN-184385
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+S
+Submitter created this report.
+Apr 24, 2026, 5:40 PM
+
+Description
+Reproduction steps
+Steps to reproduce are very simple and straight forward for such a massive security failure but steps #1.download the Microsoft Co piolet app on android #2. Do not log in or create a account #3.stary a thread or two as a test thread I sent hello or hi #4. After Co piolet responds close the app and exit out of it #5 be sure all windows are closed #6 reopen Co piolet as a guest #7 when you do you should see your conversation saved as a guest.  #8. Repeat I tested it 3 times.
+
+Description
+Attn: dear reviewer there is no id attached within this report as the report was done in guest mood to prove the concept being reproducible. With in guest mode no thread log correspondence is allowable, it's only avalible while logged in.
+
+Here is my hacker email as well.
+
+mr.gullable@yahoo.com
+
+Upon using Microsoft Co piolet in guest mode the system is saving users chats in a hidden background as you do not have to be logged in. Upon saving users chats against knowledge is a violation of transparency and technical. It also leaves a open vularibility to any guest user that's ever used Co piolet on the mobile application. If a unauthorized use could access guest information they could exploit any and every thread ever saved on the backend, including employees that's used system as a guest. This is listed under Microsoft's input extraction as every input given to Co piolet mobile app as guest is a open vulerabilty to any new or past user. This only requires for the user to interact and create thread I guest mode to accure. 
+
+
+M
+MSRCAuto-notification Apr 24, 2026, 5:54 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us at https://msrc.microsoft.com/blog/2023/07/what-to-expect-when-reporting-vulnerabilities-to-microsoft/. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, as well as a streamlined submission process, please visit our online Researcher Portal https://msrc.microsoft.com/report/vulnerability . 
+Thanks,
+MSRC
+
+See less
+M
+MSRCEmail communication Apr 24, 2026, 5:58 PM
+Subject: RE: InformationDisclosure - Input extraction VULN-184385 CRM:0500000159
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your support in protecting Microsoft and our customers.
+Although your report included some good information, it does not meet Microsoft’s requirement as a security vulnerability for servicing.
+Here is some information on Microsoft’s security vulnerability servicing criteria that may help you in your future research:
+
+Definition of Security Vulnerability
+For Online Services Vulnerability Research: Microsoft Vulnerability Severity Classification for Online Services 
+For Windows Vulnerability Research: Microsoft Security Servicing Criteria for Windows
+For AI Security Vulnerability Research: Microsoft Vulnerability Severity Classification for AI Systems
+For Microsoft Copilot Research: Microsoft Copilot Bounty
+For Bounty information and current programs: Microsoft Bounty Programs
+ 
+When you are ready to submit a new report, please always include the following information in the MSRC Researcher Portal:
+Name of the product and a description of the vulnerability 
+Detailed steps on how to consistently reproduce the issue 
+Explanation of how an attacker could use the behavior to exploit another user remotely 
+Video screen-recording that reproduces the behavior and/or any relevant crash reports, screenshots, code samples, etc.
+Thank you for your submission, and we look forward to seeing more reports from you in the future!
+Best regards,
+Microsoft Security Response Center (MSRC)
+See less
+H
+Hackenem4uApr 24, 2026, 6:11 PM
+Bulk crap you closed it soon as it hit review that again fully, so your smelling me if I go and hack the backend if your guest user storage and take all the files stored that's not a Microsoft vulerabilty? You told me to redo it and resubmit it now your instructions are wrong as well?
+
+H
+Hackenem4uApr 28, 2026, 6:24 PM
+How gona say it included some good information that means it was realistic and had importance I understand saying ok it's not full but not good report but it wasn't good enough. In the programs rules it says things can be prorated and don't even get that. This all takes time and effort to do or it would …
+
+See more
+H
+Hackenem4uMay 2, 2026, 2:23 PM
+
+AI Mode
+All
+Images
+Videos
+News
+Maps
+Shopping
+Books
+Flights
+Finance
+
+13 sites
+As of 2026, Microsoft has fully implemented its "In Scope by Default" policy, a major shift in its bug bounty strategy first introduced in late 2025. This update fundamentally changes how researchers interact with the Microsoft Bug Bounty Program.
+Key 2026 Scope Updates
+Automatic Eligibility: Every Microsoft online service is now automatically in scope from the moment it launches. Researchers no longer need to wait for a specific product or service to be added to a predefined list before reporting vulnerabilities.
+Third-Party & Open Source Inclusion: Critical vulnerabilities that impact Microsoft’s online services are eligible for bounty awards even if the flaw originates in third-party code or open-source dependencies.
+Expanded Service Coverage: The program covers all Microsoft-owned domains and cloud services, aiming to raise the security bar across the entire ecosystem.
+Specific Program Enhancements:
+Microsoft 365 Insider: In April 2026, three new "High Impact Scenarios" were added, and Information Disclosure was moved to "General Awards".
+SQL Servers: The scope for SQL servers was refined in February 2026 to clarify specific eligibility lines.
+Edge Bounty: A "Getting Started" section was updated in April 2026 to streamline the reporting process for the browser.
+
+Microsoft
++6
+New Recognition & Payout Model
+Starting in July 2026, Microsoft is evolving its researcher recognition system:
+Bounty-Based Leaderboards: The previous points-based system will be replaced by rankings based on actual bounty payout amounts.
+Biannual Rankings: Public leaderboards will be released twice a year (January and July) to better align recognition with the severity and real-world impact of the reported bugs.
+
+Microsoft
++1
+For full details on specific rules of engagement, you can visit the MSRC Blog or individual program pages like the Azure DevOps Bounty Program.
+Would you like to see the specific reward tiers for a particular product like Azure or Windows Insider?
+
+Evolving our approach to coordinated security research
+Dec 11, 2025 — We call this approach In Scope by Default. It gives clarity to researchers and ensures that we incentivize responsible research wherever our customers may be im…
+
+Microsoft
+From points to payouts: The evolution of the Microsoft security …
+Feb 6, 2026 — Starting with the July 2026 MVR leaderboard, rankings will be based on bounty award amounts, providing a more consistent signal that aligns recognition with vul…
+
+Microsoft
+Microsoft Security Response Center Blog
+Jan 29, 2026 — * “The bugs pick you”: Inside Wouter's security research journey. Thursday, January 29, 2026. If you ask Wouter when his security journey began, he'll take you …
+
+Microsoft
+Microsoft broadens bug bounty scope to include any vulnerability …
+Dec 11, 2025 — Microsoft Corp. announced today that it is expanding its bug bounty program with a new policy that brings all of its online services, including those supported …
+
+SiliconANGLE
+
+Microsoft Bounty Programs | MSRC
+Microsoft Bug Bounty Program Partner with Microsoft to strengthen our products and services by identifying and reporting security vulnerabilities that could imp…
+
+Microsoft
+
+Microsoft flips security script: ‘In scope by default’ makes all …
+Dec 12, 2025 — The company's new approach is that anything touching Microsoft services is eligible for a bug bounty, regardless of its source. … Today's AI-enabled attackers…
+
+www.csoonline.com
+
+Microsoft now buys bugs, with or without a bounty program
+Dec 12, 2025 — Critical vulnerabilities found in third-party applications eligible for award under 'in scope by default' move. Connor Jones. Fri 12 Dec 2025 // 13:35 UTC. Micr…
+
+The Register
+
+Microsoft 365 Insider Bounty | MSRC
+May 13, 2025: Updated Research Rules of Engagement section. July 28, 2025: Updated High Impact Scenario Award for Unauthenticated1 non-sandboxed code execution …
+
+Microsoft
+
+Microsoft Applications and On-Premises Servers Bounty
+REVISION HISTORY * March 24, 2021: Program launched. * July 19, 2021: Added Teams mobile applications as in scope product. * April 5, 2022: Added Exchange on-pr…
+
+Microsoft
+
+Microsoft Edge Bounty Program
+Aug 20, 2019 — REVISION HISTORY * Aug 20, 2019: Bounty program launched. Removed reference to MemGC. * Jan 15, 2020: Increased awards for Information Disclosure, Security Feat…
+
+Microsoft
+
+Microsoft Researcher Recognition Program
+Feb 6, 2026 — Bounty Leaderboard Launching July 2026 Starting in July 2026, MSRC will replace the points-based leaderboards with bounty-based leaderboards. To learn more, rea…
+
+Microsoft
+
+Microsoft Azure DevOps Bounty Program
+ELIGIBLE SUBMISSIONS The goal of the Microsoft Bug Bounty program is to uncover significant technical vulnerabilities that have a direct and demonstrable impact…
+
+Microsoft
+
+Weekly digest: Office 365 changes – 16 to 20 February News #Office365 #455 – Nuno Árias Silva Website
+Feb 23, 2026 — This feature rolls out worldwide mid to late March 2026, is enabled by default, and requires no admin action.
+
+www.nuno-silva.net
+Ask anything
+
+AI Mode response is readyAsk about
+
+See less
+H
+Hackenem4uRelease May 8, 2026, 4:11 PM
+….do you treat all the ones helping this way?
+
+H
+Hackenem4uCase Status May 11, 2026, 7:37 PM
+Escalate it arbitrate?
+
+
+Notice of Dispute - Microsoft Software Devices and Services with ArbitrationAgreements 2.pdf was uploaded
+May 24, 2026, 2:58 PM
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated May 11, 2026
+
+Report information
+Submission number
+VULN-184385
+Case number
+—
+Bounty
+—
+Security impact
+Information Disclosure
+Reported product
+Copilot, AI + ML, and LLMs
+Component name: https://play.google.com/store/apps/details?id=com.microsoft.copilot
+Component version: https://play.google.com/store/apps/details?id=com.microsoft.copilot
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
