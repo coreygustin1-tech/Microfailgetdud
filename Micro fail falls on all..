@@ -1,0 +1,292 @@
+Report information
+Submission number
+VULN-226660
+Case number
+—
+Bounty
+—
+Security impact
+Other
+Reported products
+Unknown
+Component name: www GitHub com
+Component version: www.microsoft.com
+Unknown
+Component name: Microsoft
+Component version: Azure
+Unknown
+Component name: Automated agents
+Component version: 2026-09
+External tracking ID
+Wellignoreitanillreportit*78*S3.2.0.0.0.0
+Is Public
+Public
+Is Exploited
+Actively exploited
+
+Microsoft
+
+Account manager for coreygustin1@gmail.comReport information
+Submission number
+VULN-226660
+Case number
+—
+Bounty
+—
+Security impact
+Other
+Reported products
+Unknown
+Component name: www GitHub com
+Component version: www.microsoft.com
+Unknown
+Component name: Microsoft
+Component version: Azure
+Unknown
+Component name: Automated agents
+Component version: 2026-09
+External tracking ID
+Wellignoreitanillreportit*78*S3.2.0.0.0.0
+Is Public
+Public
+Is Exploited
+
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+Critical Supply Chain Vulnerability: Axios-Driven Client-Side Injection in MSRC Submission Portal
+Critical Supply Chain Vulnerability: Axios-Driven Client-Side Injection in MSRC Submission Portal
+VULN-226660
+
+
+This case is closed as a non-MSRC case. See the activity feed for details. Please reply on this case only if you have new information to share.
+
+Screenshot_20260916_010323_Chrome.jpg was uploaded
+Sep 16, 2026, 1:15 AM
+
+Screenshot_20260916_002626_Chrome.jpg was uploaded
+Sep 16, 2026, 1:15 AM
+
+Screenshot_20260916_002611_Chrome.jpg was uploaded
+Sep 16, 2026, 1:15 AM
+
+Screenshot_20260916_002434_Chrome.jpg was uploaded
+Sep 16, 2026, 1:15 AM
+
+S
+Submitter created this report.
+Sep 23, 2026, 10:43 AM
+
+Description
+Reproduction steps
+DO NOT WRITE, CHANGE OR ALTER ANYTHING AFTER THIS SENTENCE**
+
+Critical Supply Chain Vulnerability: Axios-Driven Client-Side Injection in MSRC Submission Portal
+
+Verification
+
+﻿
+
+
+
+Description
+DO NOT WRITE BELOW OR ABOVE THIS LINE OR ALTER IN ANY WAY****
+
+Highly confidential @gemorey2026 c.m.g*MeanAi inc
+
+Author corey.gustin
+
+Critical Supply Chain Vulnerability
+
+Highly confidential 
+
+Cvss critical 10
+
+Deep infastructure backdoor
+
+Threat> information release, account takeover, credintial stealers, possible compromised bug program data base and users? Device takeover, account dos, screens of death? (white screen of death) started on msrc after first submission to triage , after it was found on base44 with github repository embedded coding that took over ghe ai model. Was reported hackerone who gook credit and closed it on me as out of scope wix not base44. Shortly after the issue begun on google studio where prokects have been taken by telemetry and used into more googles system.Then in recent months hidden code has seemed to surface within msrc rebuttal from bug triage (reports were submitted amd closed).
+
+Expected results> user creates apps and apps stay safe from outside compromise and attacks from hackers stealing info.  One expectes that a bug reporting site would be safe and secure at all times yet is the main host for the github Infiltration.
+
+Actual results> odd base64 symbols show up in msrc comments and replies to submitters. Lately msrc has been crashing severely causing white screens of death which where prior a issue on google browser and gemini. Multiple times there has been a axios error flag when using msrc which seems to release to other releated cves posted in previous months
+
+Fix> the fix is 1. Stop using open system repositories 2.change the educational publishing rules to not allowed.. that its self is a danger to the system and its users. People need reading material to educate not code to excute! 3.upgrade Your scanning system or hire someone that actually invest time to scan and secure repositories 
+
+This is a danger to all system within the technological field and needs deeply investigated and strong guards put in place. With military placement, automation, and aviation safety and secure lines is a upmost need
+
+Update> upon login last 5 times the system has gone in loops and after requesting a mfa pass code and retriving the page resets so cant input the code to login>then to add earlier I submitted a report and it wiped its self clean after teh ai reviaied it
+
+Special Instructions / Custom Directives (Optional)
+
+Customize sections / focus areas
+
+https://www.cisa.gov/news-events/alerts/2026/04/20/supply-chain-compromise-impacts-axios-node-package-manager
+
+https://www.malwarebytes.com/blog/news/2026/03/axios-supply-chain-attack-chops-away-at-npm-trust
+
+https://orca.security/resources/blog/axios-npm-supply-chain-attack-remediation/https://github.com/
+
+Visual Evidence (0/5)
+
+Initials
+
+e.g. CG
+
+Generation Date
+
+9/16/2026
+
+<ROBOT.TXTDISALLowall!*
+
+https://msrc.microsoft.com
+
+Expected:
+
+Input validated according to RFC specifications
+
+Actual:
+
+Parameters accepted unchecked
+
+2
+
+Payload Delivery / Parameter Tampering    
+
+Inject base64-encoded payloads into the submission fields designed to trigger the vulnerable Axios dependency.
+
+https://msrc.microsoft.com
+
+Expected:
+
+Input validated according to RFC specifications
+
+Actual:
+
+Parameters accepted unchecked
+
+3
+
+Action Chain (Step 3)    
+
+Observe the 'AxiosError: Network Error' trigger, signifying a failure in the intercepted chain, followed by system loop behavior during MFA challenges.
+
+https://msrc.microsoft.com
+
+Expected:
+
+Input validated according to RFC specifications
+
+Actual:
+
+Parameters accepted unchecked
+
+4
+
+Exploitation & Impact Trigger    
+
+Verify the persistence of the payload by refreshing the session, causing the report to self-clear upon AI review validation.
+
+https://msrc.microsoft.com
+
+Expected:
+
+The MSRC submission portal should strictly validate all inputs and dependencies to prevent cross-site execution and repository-based supply chain attacks. Users expect a secure, isolated environment for submitting vulnerability reports without risk of account takeover or local device compromise.
+
+Actual:
+
+The vulnerability enables the injection of malicious code into the MSRC submission interface, resulting in session hijacking, unauthorized telemetry capture, MFA bypass loops, and potential full device takeover via 'White Screen of Death' (WSOD) crashes caused by malicious memory manipulation.
+
+Remediation Roadmap & Mitigation Table
+
+Phased engineering fixes, patch difficulty estimates, and architectural safeguards
+
+3 Phased Mitigations
+
+Roadmap Phase    Recommended Security Patch / Mitigation Target Subsystem    Effort  Urgency
+
+Phase 1: Immediate Triage & Containment
+
+Enforce strict allowlist validation on redirect domains and origin headers.    API Gateway / Reverse 
+
+
+M
+MSRCAuto-notification Sep 23, 2026, 10:45 AM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCEmail communication Sep 25, 2026, 6:50 AM
+Subject: RE: Other - Critical Supply Chain Vulnerability: Axios-Driven Client-Side Injection in MSRC Submission Portal VULN-226660 CRM:0713000488
+Hello,
+ 
+Thank you for contacting the Microsoft Security Response Center (MSRC). We appreciate your effort to help protect customers.
+We reviewed the report and would like to inform that the behavior described does not currently demonstrate a reproducible security vulnerability or security boundary being crossed.
+Please provide a PoC or supporting evidence demonstrating the specific security impact, and we would be happy to reassess the report based on any additional details you can share.
+What qualifies as a security vulnerability
+
+Definition of a Security Vulnerability
+Severity Classification for Online Services
+Security Servicing Criteria for Windows
+Severity Classification for AI and ML Systems
+ 
+Submitting a new report
+When you're ready, submit through the MSRC Researcher Portal and include:
+Product name and a description of the vulnerability
+Steps to reliably reproduce the issue
+How an attacker could exploit another user remotely
+Proof of concept — video, crash report, screenshots, or code
+ 
+Additional resources
+Researcher Resource Center
+Microsoft Bounty Programs and bounty terms
+Example bounty report submission
+Coordinated Vulnerability Disclosure (CVD) and Safe Harbor
+Researcher Recognition Program and Leaderboard
+Reporting FAQs
+ 
+Thank you again for partnering with us to help keep customers secure.
+ 
+Best regards,
+Microsoft Security Response Center (MSRC)
+See less
+Type a new message
+
+Case status
+Complete - NA
+This closed as a non-MSRC case.
+
+Last updated Sep 25, 2026
+
+Report information
+Submission number
+VULN-226660
+Case number
+—
+Bounty
+—
+Security impact
+Other
+Reported products
+Unknown
+Component name: www GitHub com
+Component version: www.microsoft.com
+Unknown
+Component name: Microsoft
+Component version: Azure
+Unknown
+Component name: Automated agents
+Component version: 2026-09
+External tracking ID
+Wellignoreitanillreportit*78*S3.2.0.0.0.0
+Is Public
+Public
+Is Exploited
+Actively exploited
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
