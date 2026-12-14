@@ -1,0 +1,58 @@
+Date: 2026-12-07
+
+♡In Scope + bounty: y
+
+Author: Independent Researcher
+
+Platform Target: MSRC
+
+Title: Unauthenticated Metadata Service SSRF via Instance Metadata Extension
+
+CVSS SCORE: 9.8 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H)
+
+♡CVES RELATED: N/A
+
+♡Tools or test conducted if any: Isolated Dry-Run Sandbox, HTTP Interceptor
+
+SITE OR ENDPOINTS: GET /metadata/v1/instance/compute/tags?api-version=2021-01-01&metadata_url=http://169.254.169.254/metadata/instance?api-version=2021-02-01
+
+PUBLIC?: Y
+
+Wild or test bed: Test Bed
+
+Threat element>Enviorment>♡skill level: Zero-Click > GET /metadata/v1/instance/compute/tags?api-version=2021-01-01&metadata_url=http://169.254.169.254/metadata/instance?api-version=2021-02-01 > High
+
+Why's this a threat:
+Full disclosure of VM identity tokens and resource IDs.
+
+Expected Results:
+Target handler enforces authentication and strict boundary validation prior to state processing.
+
+True results:
+The endpoint /metadata/v1/instance/compute/tags allows a craftable URI injection that bypasses front-end filtering to reach the IMDS control plane.
+
+♡Fix: Enforce pre-processing authentication, pin outbound network sockets, and apply strict schema allowlists.
+-------------------------------------------
+              **STEPS TO REPRODUCE**
+
+1. Route dry-run probe to Point A (GET /metadata/v1/instance/compute/tags?api-version=2021-01-01&metadata_url=http://169.254.169.254/metadata/instance?api-version=2021-02-01)
+2. Supply boundary test vector
+3. Replay against isolated test point (sandbox://isolated-node-01/metadata/v1/instance/compute/tags [VERIFIED])
+4. Confirm deterministic privilege/state bypass
+
+==============================
+           **PROOF OF CONCEPT**
+
+redacted for safety of public viewing
+=============================================
+```
+
+=============================================
+   **BREACH / EXFILTRATION & COMPROMISE LOG**
+
+• Incident / Breach Detected: Technical boundary crossing to IMDS control plane successfully established.
+• Destination / Storage Sink: sandbox://isolated-capture-sink
+• Type of Data Extracted: SubscriptionID, TenantID, MSI Auth Tokens
+
+---------------------------------------------
+                            END
