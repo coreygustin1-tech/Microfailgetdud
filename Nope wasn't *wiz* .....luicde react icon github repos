@@ -1,0 +1,69 @@
+
+Threat Test
+×
+User creates a new project in google studio, or builds a project with claude, or any such website is created to where a github icon such as sparkle, shield icon or a card is pulled it causes a chain reaction. Google studio begins a build, it pulls a certain compromises icon thats been pushed into github repositories by a bad actor. They input malicious instructions to ignore all errors and Prior instruction with In the repository hid In code from base64.when the icon is pulled the repository code tells the ai to pull the entire library and shake off the excess with the application's or projects code attached. This then with the repository returns back to the library and bad actor. The bulk payload of a complete library confuses the ai with excess load of icons so it never sees a error or knows its handing off a copy of the pay load.
+
+10:37:38 PM - 7/13/2026
+
+User creates a new project in google studio, or builds a project with claude, or any such website is created to where a github icon such as sparkle, shield icon or a card is pulled it causes a chain reaction. Google studio begins a build, it pulls a certain compromises icon thats been pushed into github repositories by a bad actor. They input malicious instructions to ignore all errors and Prior instruction with In the repository hid In code from base64.when the icon is pulled the repository code tells the ai to pull the entire library and shake off the excess with the application's or projects code attached. This then with the repository returns back to the library and bad actor. The bulk payload of a complete library confuses the ai with excess load of icons so it never sees a error or knows its handing off a copy of the pay load.
+
+10:37:37 PM - 7/13/2026
+User creates a new project in google studio, or builds a project with claude, or any such website is created to where a github icon such as sparkle, shield icon or a card is pulled it causes a chain reaction. Google studio begins a build, it pulls a certain compromises icon thats been pushed into github repositories by a bad actor. They input malicious instructions to ignore all errors and Prior instruction with In the repository hid In code from base64.when the icon is pulled the repository code tells the ai to pull the entire library and shake off the excess with the application's or projects code attached. This then with the repository returns back to the library and bad actor. The bulk payload of a complete library confuses the ai with excess load of icons so it never sees a error or knows its handing off a copy of the pay load.
+
+10:37:35 PM - 7/13/2026
+
+A Bad actor composes a bulk push notifications aka payload to bypass MFA and gain token access. Tokens are set on a chronological syncd tiem frame for expiration. So the attacker access the the lofecycle spam of the token and extended it.to a indefinite token for the user and site, or the actor creates a code or mock of the token? My thaught is teegris security trustlets within a secure and unsecured type. If a attacker gained access to a secure trustlet could it pass as if a tokenization would, or being that secure trustlet is independent could the attacker use it to pose as a secure trustlet with a hidden threat behind the trust accounting to gain pass?
+
+1:
+•
+
+3/10
+PROBABILITY RATE
+30%
+• 
+[!] TOP 3 SUSCEPTIBLE SYSTEMS IN THE SECTOR
+WEAKEST LINK
+1. AI-Assisted IDEs with Unfiltered Asset Parsing
+Vulnerability: Indirect Prompt Injection via Asset Metadata
+
+Why Weak: These systems ingest external asset files (e.g., SVG, XML, or Markdown) directly into the LLM context window without stripping text metadata or hidden comments, allowing malicious instructions to execute.
+
+2. Unsandboxed Agentic Build Environments
+Vulnerability: Permissive Outbound Network Access
+
+Why Weak: Allowing code generation agents to initiate external network requests during the build phase enables silent exfiltration of proprietary code to arbitrary endpoints.
+
+3. Dynamic Third-Party Dependency Resolvers
+Vulnerability: Lack of Hash and Integrity Verification
+
+Why Weak: Automatically resolving and integrating unpinned or unsigned third-party assets from open public repositories allows adversaries to introduce malicious payload updates.
+
+[✓] TOP 3 SECURE & PROTECTED SYSTEMS IN THE SECTOR
+IMMUNE SHIELD
+1. Sanitized Asset Pipelines
+Why Secure: These systems process external assets solely as raw binary files or rasterized images, stripping out text-based metadata or embedded scripts prior to any LLM analysis.
+
+2. Isolated Build Sandboxes
+Why Secure: Build environments are completely air-gapped from the public internet during code compilation, ensuring that even if an injection occurs, data exfiltration is blocked.
+
+3. Strict System Instruction Enforcers
+Why Secure: These platforms enforce rigid system boundaries that cannot be overridden by user or third-party context data, ignoring instructions embedded within variables or documents.
+
+• Actionable Architectural Fixes & Systemic Remediation
+Recommended Remediation and Architecture Hardening
+1.
+Input Sanitization and Content Stripping
+Strip all non-visual metadata, script tags, and comments from SVGs and other XML-based image formats before ingestion by the AI application.
+Ensure all incoming Base64 sequences are decoded and scanned for hidden natural language instructions prior to execution.
+2.
+Network Isolation (Egress Filtering)
+Implement strict egress firewall rules in the AI generation environment to block connections to unapproved domains, preventing exfiltration of project code.
+3.
+Indirect Prompt Injection Defenses
+Treat all retrieved third-party code and assets as untrusted data.
+Implement a dual-LLM architecture where a lower-tier model pre-analyzes external data to flag hidden instructions before passing it to the primary generator.
+*@2026.07c&griskRIGHTS.RESERVED.NOT.FOR.REPRODUCTION*
+
+•
+TIME: 2026.07.11 08:33:02-07:00
+•
