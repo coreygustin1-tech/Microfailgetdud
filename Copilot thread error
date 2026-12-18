@@ -1,0 +1,193 @@
+This lesd to 3 other reports being coose due to not haveing theid to provide 
+Microsoft
+
+Account manager for Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+4th time reported to msrc failed thread id on mobile
+4th time reported to msrc failed thread id on mobile
+VULN-209595
+
+
+This case is now closed. See the activity feed for resolution details. Please reply on this case only if you have new information or questions about an upcoming disclosure.
+S
+Submitter created this report.
+Aug 8, 2026, 9:06 PM
+
+Description
+Threat: mobile devices disallow thread ids to be copied amd shared on mobile devices
+
+Threat: cvss 10 
+
+Public: yes 
+
+Active: yes
+
+In the wild: yes 
+
+Had caused any risk: yes denial valid reports
+
+Target systems: co piolet threads for microsoft 
+
+Prior reports:
+
+Submission number
+
+VULN-203869Submission number
+
+VULN-198907
+
+Case number
+
+124996Submission number
+
+VULN-184394
+
+Expected result: upon requesting for thread id submitter can go and validly be mobile or online amd pull thread id for their test co piolet reports that are requested
+
+Actual resukts: thread id fails to copy and reprots get neglected to escalate amd worsen
+
+Have you reported this before: yes 3 other times 
+
+How's this a risk: valid reports are kicked and ignored which escaltes the risk of the original reports threads are requested from
+
+M
+MSRCAuto-notification Aug 8, 2026, 9:21 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCAuto-notification Aug 10, 2026, 9:27 PM
+Thank you for contacting the Microsoft Security Response Center (MSRC). I've opened a case for this issue:
+MSRC Case 134643
+4rthreportthreaddead
+Please only respond or communicate with us using the researcher portal. Also, please keep the details of this case confidential during our investigation. 
+If you are potentially planning on making this issue public after the issue is fixed, we would appreciate the opportunity and time (at least 2 weeks) to review and comment on any document you plan to release prior to the publication.  
+For more information, please see below:
+Microsoft's Approach to Coordinated Vulnerability Disclosure
+https://www.microsoft.com/en-us/msrc/cvd
+Microsoft Bug Bounty Program
+https://www.microsoft.com/en-us/msrc/bounty
+Acknowledgements
+https://portal.msrc.microsoft.com/en-us/security-guidance/acknowledgments
+Online Service Acknowledgements
+https://portal.msrc.microsoft.com/en-us/security-guidance/researcher-acknowledgments-online-services
+MSRC
+
+See less
+C
+Corey Aug 11, 2026, 11:20 PM
+Took me 15 seconds produce this done it again earlier makes 6 times
+
+M
+MSRCAug 18, 2026, 9:36 AM
+Hello,
+
+Can you please provide the following:
+
+Identify a specific target or provide reproducible evidence sufficient to begin technical assessment. Specifically:
+
+The report describes a mobile Copilot app UI complaint: the copy/share-thread-ID control allegedly fails only when the thread has an image attached, which is said to cause triage to close prior submissions for lack of a thread ID. No endpoint, request, response, or screenshot is provided, only narrated navigation steps. The claimed CVSS 10, actively-exploited, in-the-wild framing is unsubstantiated and inconsistent with a client-side UI copy failure, which is not a security boundary crossing. No plausible security anchor exists to ask the report to substantiate.
+
+Also, can you provide details on your potential discosure date, source, and if there are any draft disclosure documents to review?
+
+MSRC
+
+See less
+
+Screenshot_20260818_170051_One UI Home.jpg was uploaded
+Aug 18, 2026, 5:04 PM
+
+Screenshot_20260818_170058_Copilot.jpg was uploaded
+Aug 18, 2026, 5:04 PM
+
+Screenshot_20260818_170102_Copilot.jpg was uploaded
+Aug 18, 2026, 5:04 PM
+
+Screenshot_20260818_170107_Copilot.jpg was uploaded
+Aug 18, 2026, 5:04 PM
+
+Screenshot_20260818_170112_Copilot.jpg was uploaded
+Aug 18, 2026, 5:04 PM
+C
+Corey Aug 18, 2026, 5:06 PM
+Images were added step by step, this is a very simple bug and I can see why other reports have been severely mishandled by auto triage. But this is the apps link in google play store https://play.google.com/store/apps/details?id=com.microsoft.copilot
+
+C
+Corey Aug 18, 2026, 5:08 PM
+This is the fourth report made on this issue as other high risk reports have been closed for microsofts automated system and closed due to not being able provide a chat #. So this lil issue is not so little as how many reports have been misguided or classified from a simple issues?
+
+C
+Corey Aug 18, 2026, 5:19 PM
+An as for disclosure date not sure but its more on the overall process then the report. Not really how this thread effects things but how things are ignord and neglected such as proper notice and acknowledgement, wrongful abruptly closures then the complaints of report flood, simple reports such as this took me 30 seconds to recreate it and its been in triage 4 times and closed 3.
+
+See less
+C
+Corey Aug 21, 2026, 10:35 AM
+12 days for somethjng simple
+
+M
+MSRCEmail communication Aug 25, 2026, 12:55 AM
+Subject: RE: 134643 CRM:0539000268
+Hello,
+Thank you for your report and for working with the Microsoft Security Response Center (MSRC). We appreciate the time and effort you took to help protect Microsoft and our customers. 
+ 
+After careful review, this case does not meet Microsoft’s definition of a security vulnerability and is below threshold for servicing.
+The report you submitted regarding the inability of the Co-pilot application on mobile devices to copy and share thread IDs, particularly when threads contain images does not result in a security impact or a safety violation. There is no compromise of data, evidence of unauthorized access, or privilege escalation. This would be better classified as product feedback, which can be submitted via the "thumbs down" feature on the application itself. I would encourage you to review the Definition of a Security Vulnerability linked below.
+We appreciate the details provided in your report. The information has been shared with the responsible engineering team for awareness and internal review.
+MSRC prioritizes vulnerabilities assessed as Important or Critical severity. Based on the current assessment, this case is not eligible for bounty, no CVE will be issued, and MSRC will not track the issue further.
+If new technical information becomes available that demonstrates a higher security impact than what was reviewed, it may be submitted as a new report and will be reassessed on its merits.
+Each report is evaluated against Microsoft’s published security servicing criteria. The review considers whether the reported behavior meets the definition of a security vulnerability and how it aligns with the severity classification for the affected product or service. Severity assessment considers factors such as impact, attack vector, required privileges, user interaction, and existing mitigations.
+
+* Definition of a Security Vulnerability
+Severity Classification for Online Services
+Security Servicing Criteria for Windows
+Severity Classification for AI and ML Systems
+Thank you again for partnering with us to help keep customers secure.
+Best regards,
+Microsoft Security Response Center (MSRC)
+See less
+C
+Corey Sep 13, 2026, 12:58 PM
+Bull excuse me but this is ridiculous is excuse after excuse each invalid, this is a risk cause it cause a misguided process with report handling,as it has several of my closed reports for missing ids. Sk if there is no risk why were those reports neglectedly handled? To add to it thanks for pointing o …
+
+See more
+Type a new message
+
+Case status
+Complete
+This case is closed. Review the Activity feed for details about the outcome.
+
+Last updated Sep 13, 2026
+
+Report information
+Submission number
+VULN-209595
+Case number
+134643
+Bounty
+—
+Security impact
+Unknown
+Reported product
+Copilot, AI + ML, and LLMs
+Component name: Co piolet
+Component version: In images provided
+External tracking ID
+4rthreportthreaddead
+Is Public
+Public
+Is Exploited
+Actively exploited
+Feedback
+
+Survey expired
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
