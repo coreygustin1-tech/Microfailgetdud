@@ -1,0 +1,549 @@
+let poc this time cause msrc said ni risk intended behavior..the fix is incouded as well.
+MSRC Researcher Portal Policy Desynchronization Leading to Automated Misclassification and Loss of Attribution
+MSRC closed 'BY DESIGN??'
+*PLEASE ALLOW ME TO KNOW IF THIS IS NOT ALLOWED BUT AS SEEN IN RHEIR RESPONSE ITS MARKED CLOSED BY DESIGN..
+
+Microsoft
+
+Account manager for Corey Gustin
+
+Reports are now assessed as Complete or Not Complete. For bounty-eligible reports, completeness is considered when determining award amounts. Review the updated requirements, supporting artifact guidance, and examples before submitting. Learn more: aka.ms/complete-report-blog
+MSRC Researcher Portal Policy Desynchronization Leading to Automated Misclassification and Loss of Attribution
+MSRC Researcher Portal Policy Desynchronization Leading to Automated Misclassification and Loss of Attribution
+VULN-229252
+
+
+This case is now closed. See the activity feed for resolution details. Please reply on this case only if you have new information or questions about an upcoming disclosure.
+
+Screenshot_20260921_214842_Chrome.jpg was uploaded
+Sep 21, 2026, 10:32 PM
+
+Screenshot_20260921_214635_Chrome.jpg was uploaded
+Sep 21, 2026, 10:32 PM
+
+Screenshot_20260921_214624_Chrome.jpg was uploaded
+Sep 21, 2026, 10:32 PM
+
+Screenshot_20260921_214630_Chrome.jpg was uploaded
+Sep 21, 2026, 10:32 PM
+
+Screenshot_20260921_214606_Chrome.jpg was uploaded
+Sep 21, 2026, 10:32 PM
+
+Screenshot_20260921_195539_Chrome.jpg was uploaded
+Sep 21, 2026, 10:32 PM
+
+Screenshot_20260921_195059_Chrome.jpg was uploaded
+Sep 21, 2026, 10:32 PM
+S
+Submitter created this report.
+Sep 21, 2026, 10:40 PM
+
+Description
+AUTHOR C.GUSTIN 09/21/2026
+
+DO NOT CHANGE OR ALTER REPORT 
+Target/Site Tested:
+
+https://msrc.microsoft.com/report/
+
+Severity Level & Scoring:
+
+High
+
+CVSS v3.1: 5.3
+
+CVSS v3.1 Metric Analysis
+
+Quantitative vulnerability scoring vectors and sub-metric weights
+
+Severity Rating
+
+High
+
+5.3
+
+Attack Vector
+
+Network (AV:N)
+
+Complexity
+
+Low (AC:L)
+
+Privileges Req.
+
+None (PR:N)
+
+User Interaction
+
+None (UI:N)
+
+RADAR VECTOR GRAPHIC
+
+100% SCALE
+
+0
+
+25
+
+50
+
+75
+
+100
+
+Exploitability
+
+Confidentiality
+
+Integrity
+
+Availability
+
+Attack Surface
+
+Blast Radius (Scope)
+
+METRIC SUB-SCORE BREAKDOWN
+
+CVSS v3.1
+
+0
+
+3
+
+6
+
+9
+
+10
+
+Base Score
+
+ImpactSubscore
+
+ExploitSubscore
+
+Confidentiality
+
+High
+
+Integrity
+
+High
+
+Availability
+
+Low
+Hacking Skill Needed:
+
+[ easy ]
+
+User Interaction Needed:
+
+[ No ]
+
+Threat Concern:
+
+Flaws in vulnerability management intake workflows erode trust between external security researchers and MSRC, while potentially causing high-severity security disclosures to bypass proper developer remediation channels due to administrative misclassification.
+
+Threat & Risk Exposure Matrix
+
+Exploitation probability plotted against organizational and infrastructure impact
+
+Risk Rating: High
+
+5x5 IMPACT VS LIKELIHOOD
+
+Critical
+
+High
+
+Med
+
+Low
+
+L5
+
+5
+
+Low
+
+10
+
+High
+
+15
+
+High
+
+20
+
+Critical
+
+25
+
+Critical
+
+L4
+
+4
+
+Low
+
+8
+
+Medium
+
+12
+
+High
+
+16
+
+Critical
+
+20
+
+Critical
+
+L3
+
+3
+
+Low
+
+6
+
+Medium
+
+9
+
+Medium
+
+12
+
+High
+
+15
+
+High
+
+L2
+
+2
+
+Low
+
+4
+
+Low
+
+6
+
+Medium
+
+8
+
+Medium
+
+10
+
+High
+
+L1
+
+1
+
+Low
+
+2
+
+Low
+
+3
+
+Low
+
+4
+
+Low
+
+5
+
+Low
+
+Impact →
+
+I1
+
+I2
+
+I3
+
+I4
+
+I5
+
+Blast Radius
+
+Target Space / Authenticated Session
+
+Threat Vector Impact
+
+Integrity Tampering / Privilege Escalation
+
+Triage Priority
+
+P1 - HIGH URGENCY
+
+Based on the likelihood (4/5) and severity impact (4/5), this report is ranked for immediate verification.
+
+Expected Results:
+
+The MSRC Researcher Portal triage engine and intake validation logic must dynamically reflect current program rules (such as 'In-Scope by Default') to ensure legitimate security findings are correctly accepted, assigned case IDs, and acknowledged with proper bounty attribution.
+
+Actual Results:
+
+Outdated classification rules within the automated intake pipeline cause valid vulnerability submissions (e.g., Copilot, Azure, MFA, Edge, and Tampering reports) to be mistakenly flagged as 'Complete - NA' without creating case tracking numbers. This deprives security researchers of recognition/bounties and exposes MSRC to silent vulnerability lifecycle gaps.
+
+Possible Fixes:
+
+Update backend triage classification logic and automated intake scripts to incorporate current program scope definitions ('In-Scope by Default'). Re-audit closed submissions under 'Complete - NA' status to backport missing credits and case tracking.
+
+Remediation Roadmap & Mitigation Table
+
+Phased engineering fixes, patch difficulty estimates, and architectural safeguards
+
+3 Phased Mitigations
+
+Roadmap Phase    Recommended Security Patch / Mitigation Target Subsystem    Effort  Urgency
+
+Phase 1: Immediate Triage & Containment
+
+Enforce strict allowlist validation on redirect domains and origin headers.    API Gateway / Reverse Proxy Low Effort  Immediate
+
+Phase 2: Core Patch & Signature Verification
+
+Update backend triage classification logic and automated intake scripts to incorporate current progr…    Application Backend Medium Effort   Short-Term
+
+Phase 3: Security Regression & CI/CD Guardrails
+
+Implement automated integration test suites simulating unauthorized boundary traversal.    CI/CD Pipeline  Medium Effort   Strategic
+Injection Vector / Chain of Custody (How it got put there):
+
+Automated ingestion pipeline within the MSRC Researcher Portal where incoming reports are evaluated against legacy scope rule definitions.
+REPRODUCIBLE STEPS:
+
+Structured Reproduction Table
+
+Tabular chain of execution with test conditions, parameter vectors, and state verification
+
+COPY MARKDOWN TABLE
+
+Phase   Action & Verification Details   Target Boundary Expected vs Flaw    Copy
+1
+
+Reconnaissance / Initial Access    
+
+Access the MSRC Researcher Portal at https://msrc.microsoft.com/report/.
+https://msrc.microsoft.com/report/.
+
+https://msrc.microsoft.com/report/
+
+Expected:
+
+Input validated according to RFC specifications
+
+Actual:
+
+Parameters accepted unchecked
+
+2
+
+Payload Delivery / Parameter Tampering    
+
+Submit a security report targeting an in-scope product feature (e.g., Copilot, B2B, or MFA).
+https://msrc.microsoft.com/report/
+
+Expected:
+
+Input validated according to RFC specifications
+
+Actual:
+
+Parameters accepted unchecked
+
+3
+
+Action Chain (Step 3)    
+
+Monitor the report status through the portal submission dashboard.
+https://msrc.microsoft.com/report/
+
+Expected:
+
+Input validated according to RFC specifications
+
+Actual:
+
+Parameters accepted unchecked
+
+4
+
+Action Chain (Step 4)    
+
+Observe the report being automatically categorized under stale evaluation rules and transitioned to 'Complete - NA' without case ID assignment.
+https://msrc.microsoft.com/report/
+
+Expected:
+
+Input validated according to RFC specifications
+
+Actual:
+
+Parameters accepted unchecked
+
+5
+
+Exploitation & Impact Trigger    
+
+Verify that valid security findings matching updated program terms ('In-Scope by Default') are stripped of credit and attribution.
+https://msrc.microsoft.com/report/
+
+Expected:
+
+The MSRC Researcher Portal triage engine and intake validation logic must dynamically reflect current program rules (such as 'In-Scope by Default') to ensure legitimate security findings are correctly accepted, assigned case IDs, and acknowledged with proper bounty attribution.
+
+Actual:
+
+Outdated classification rules within the automated intake pipeline cause valid vulnerability submissions (e.g., Copilot, Azure, MFA, Edge, and Tampering reports) to be mistakenly flagged as 'Complete - NA' without creating case tracking numbers. This deprives security researchers of recognition/bounties and exposes MSRC to silent vulnerability lifecycle gaps.
+
+Step #	Phase	Action / Command	Target Component	Expected Behavior	Flaw Manifestation
+1	Reconnaissance / Initial Access	1. Access the MSRC Researcher Portal at https://msrc.microsoft.com/report/.	https://msrc.microsoft.com/report/	Input validated according to RFC specifications	Parameters accepted unchecked
+2	Payload Delivery / Parameter Tampering	2. Submit a security report targeting an in-scope product feature (e.g., Copilot, B2B, or MFA).	https://msrc.microsoft.com/report/	Input validated according to RFC specifications	Parameters accepted unchecked
+3	Action Chain (Step 3)	3. Monitor the report status through the portal submission dashboard.	https://msrc.microsoft.com/report/	Input validated according to RFC specifications	Parameters accepted unchecked
+4	Action Chain (Step 4)	4. Observe the report being automatically categorized under stale evaluation rules and transitioned to 'Complete - NA' without case ID assignment.	https://msrc.microsoft.com/report/	Input validated according to RFC specifications	Parameters accepted unchecked
+5	Exploitation & Impact Trigger	5. Verify that valid security findings matching updated program terms ('In-Scope by Default') are stripped of credit and attribution.	https://msrc.microsoft.com/report/	The MSRC Researcher Portal triage engine and intake validation logic must dynamically reflect current program rules (such as 'In-Scope by Default') to ensure legitimate security findings are correctly accepted, assigned case IDs, and acknowledged with proper bounty attribution.	Outdated classification rules within the automated intake pipeline cause valid vulnerability submissions (e.g., Copilot, Azure, MFA, Edge, and Tampering reports) to be mistakenly flagged as 'Complete - NA' without creating case tracking numbers. This deprives security researchers of recognition/bounties and exposes MSRC to silent vulnerability lifecycle gaps.
+┌────────────────────────┐      ┌───────────────────────────┐      ┌───────────────────────────┐
+
+│  Security Researcher   │ ───► │  MSRC Submission Portal   │ ───► │ Outdated Triage Engine    │
+
+└────────────────────────┘      └───────────────────────────┘      └─────────────┬─────────────┘
+
+                                                                                 │
+
+                                                                    Evaluates legacy scope rules
+
+                                                                                 │
+
+                                                                                 ▼
+
+                                                                   ┌───────────────────────────┐
+
+                                                                   │ Status: 'Complete - NA'   │
+
+                                                                   │ Case ID: None / No Credit │
+
+                                                                   └────────────────────────
+
+M
+MSRCAuto-notification Sep 21, 2026, 10:42 PM
+Hello,
+Thank you for contacting the Microsoft Security Response Center (MSRC). 
+Your report has been received, and you should receive a follow-up message from the case manager once your case has been fully reviewed. You can read more on what to expect when working with us on the MSRC website. 
+Please reply to this email thread to add details to your report.
+For status on all current submissions, and to report new submissions, please visit our online Researcher Portal. 
+Best regards,
+Microsoft Security Response Center (MSRC)
+
+See less
+M
+MSRCAuto-notification Sep 22, 2026, 1:25 PM
+Thank you for contacting the Microsoft Security Response Center (MSRC). I've opened a case for this issue:
+MSRC Case 151907
+Fauledupdates73
+Please only respond or communicate with us using the researcher portal. Also, please keep the details of this case confidential during our investigation. 
+If you are potentially planning on making this issue public after the issue is fixed, we would appreciate the opportunity and time (at least 2 weeks) to review and comment on any document you plan to release prior to the publication.  
+For more information, please see below:
+Microsoft's Approach to Coordinated Vulnerability Disclosure
+https://www.microsoft.com/en-us/msrc/cvd
+Microsoft Bug Bounty Program
+https://www.microsoft.com/en-us/msrc/bounty
+Acknowledgements
+https://portal.msrc.microsoft.com/en-us/security-guidance/acknowledgments
+Online Service Acknowledgements
+https://portal.msrc.microsoft.com/en-us/security-guidance/researcher-acknowledgments-online-services
+MSRC
+
+See less
+C
+Corey Other Oct 27, 2026, 6:12 AM
+
+
+So which court is arbitration to be filed superior?
+
+M
+MSRCOther Nov 3, 2026, 2:03 PM
+Hello Corey
+
+Thank you for your submission. Our EG team assessed this behavior as 'By Design' and the case is closed as Not a Vulnerability.
+
+MSRC
+
+C
+Corey Nov 4, 2026, 5:12 PM
+
+
+It was already released all reports are being provided to 3rd party vendors to show msrc neglect. Msrc has no means of ethnicall security or true protections for users. I have also still not been contacted for the submission of arbitration. At this point by terms legal persist is in next step . You wilm …
+
+See more
+C
+Corey Nov 30, 2026, 1:42 AM
+
+Update your policies!!
+
+C
+Corey Dec 18, 2026, 6:59 AM
+
+Posting
+
+Type a new message
+
+Case status
+Complete
+This case is closed. Review the Activity feed for details about the outcome.
+
+Last updated Dec 18, 2026
+
+Report information
+Submission number
+VULN-229252
+Case number
+151907
+Bounty
+—
+Security impact
+AI derived harm
+AI harm category
+Fairness
+Reported products
+Copilot, AI + ML, and LLMs
+Component name: triage
+Component version: Msrc bug
+Copilot, AI + ML, and LLMs
+Component name: Copiolet
+Component version: Bug review
+External tracking ID
+Fauledupdates*73*
+Is Public
+Public
+Is Exploited
+Actively exploited
+Feedback
+
+Provide feedback
+Your Privacy Choices
+Consumer Health Privacy
+Privacy & Cookies
